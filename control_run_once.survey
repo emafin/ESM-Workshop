@@ -1,0 +1,36 @@
+# Project info
+project-name|PIEL Survey App workshop
+author|Dr Emanuele Fino
+author-email|e.fino@qub.ac.uk
+placeholder-message|Nothing for the moment, but thank you for checking!
+can-test|1
+compliance-display|1
+
+# Survey info
+%SURVEY
+# Make it a scheduled survey
+can-run-once|1
+# Name survey
+name|Survey test
+# Set up days and times for runs
+run|*|0900,1200,1500,1800,2330
+# Run for how many days
+run-for|7
+# Each scheduled survey expires after 600 seconds (10 minutes) after the first notification
+max-delay|600
+# Set reminders in seconds ie about every two minutes (must be < than max delay!)
+reminders|120,240,360,480,599
+# Set thank you message and show for five seconds
+exit-message|5|Thank you!
+# Set alert sound
+
+# Likert question as sliders
+1|How hungry do you feel right now, on a scale from 0 (not hungry at all) to 7 (starving)? %TYPE slider |0|1|2|3|4|5|6|7
+# Multiple choice question - multiple selections allowed
+2|If you could have some food right now, which of the following would you fancy? You can choose as many as you like %TYPE checkbox |Cheesburger|Dumplings|Pizza|Sandwich
+# Multiple choice question - only one selection allowed
+3|Which of the following drinks would you have right now? You can choose only one, the one that you would fancy the most %TYPE list |Coffee|Soda|Tea|Water|None of the above
+4|Would you like to add anything? %TYPE text
+
+
+

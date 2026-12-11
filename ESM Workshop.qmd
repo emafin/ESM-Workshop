@@ -1,0 +1,1176 @@
+---
+title: "Designing, Conducting and Analysing Experience Sampling/Ecological Momentary Assessment Studies"
+author: "Dr Emanuele Fino, Queen's University Belfast"
+format:
+  pptx:
+    slide-level: 2
+    reference-doc: template.pptx
+---
+## Source
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Most content is adapted or quoted from Myin-Germeys and Kuppens (2026). For readability, quotations are not individually marked; this acknowledgement covers all such material. Any errors are the presenter's own. Full references are in the original source.
+
+:::
+
+::: {.column width="40%"}
+
+![DOI: 10.2307/jj.29048691](images/guide.png){width=65% fig-alt="Cover of the Open Handbook of Experience Sampling Methodology"}
+:::
+
+::::
+
+## How these slides were prepared
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- Written in Markdown and rendered to PowerPoint with Quarto, using R version 4.6.0 (2026-04-24 ucrt).
+- Revised with the assistance of Claude (Anthropic; Claude Opus 5.5) for structure, concision and checking.
+- All content was reviewed by the author, who remains responsible for any errors.
+
+:::
+
+::: {.column width="60%"}
+
+![](images/logos.png){width=65% fig-alt="logos of R, Quarto, Claude"}
+
+:::
+
+::::
+
+# 1. Introduction
+
+## What is ESM/EMA?
+
+- Self-report diary methods assessing mood, symptoms, context and appraisals **as they occur in daily life**.
+- **Experience Sampling Method (ESM):** Csikszentmihalyi and Larson (1984).
+- **Ecological Momentary Assessment (EMA):** Stone and Shiffman (1994).
+- Same family of methods; here we use **ESM**.
+
+## Why ESM?
+
+- **Retrospective questionnaires** are biased by recall (e.g., peak-and-end effects) and aggregate over contexts and time periods.
+- **Naturalistic observation** is intrusive and misses inner states.
+- ESM measures **subjective experience**, in **real time**, in **real-world** settings, with a structured, repeated design.
+
+## Advantages of ESM
+
+- **Ecological validity** (Hermans et al., 2019):
+    - **Representativeness:** similar to real-life experience (high in ESM).
+    - **Generalisability:** do we capture the right moments and experiences?
+- Complements **passive** sensor data (e.g., steps, location).
+- **4E approach** (de Bruin et al., 2018): embodied, embedded, enactive and extended experience.
+
+## The 4E approach
+
+ESM captures experience as it is (de Bruin et al., 2018):
+
+- **Embodied:** bodily states, e.g., "How tense/tired do you feel?"
+- **Embedded:** the context, e.g., "Where are you? Who are you with?"
+- **Enactive:** what people do, e.g., activity now predicting mood at the next beep.
+- **Extended:** tools beyond the mind, e.g., phone prompts and wearable sensors.
+
+## Types of ESM and data structure
+
+- **Signal-contingent:** prompts at fixed, random or semi-random times.
+- **Event-contingent:** participants respond after an event (e.g., after eating).
+- ESM data are **nested**: beeps within days within persons.
+- Repeated measures are not independent, which shapes the statistical models we use (Section 13).
+
+# 2. Types of Research Questions
+
+## Research questions answered with ESM
+
+![](images/research_questions.png){fig-alt="Summary of ESM research questions"}
+
+## Research questions answered with ESM
+
+- **Between-person:** how much do people differ in their typical level? *E.g., is average positive affect higher in men than in women?*
+- **Within-person:** how do people fluctuate around their own level of positive affect?
+    - **Functional form:** linear or non-linear change over time?
+    - **Autocorrelation:** does a state carry over to the next moment?
+    - **Order:** does the sequence (lagging) of highs and lows matter?
+
+## Person-level characteristics
+
+- **Latent structure:** what is the latent structure of how people differ in their patterns of fluctuations over time? 
+- **Cross-level moderation:** does a within-person relationship depend on a person-level variable? *Example:* do people fluctuate around their own level of positive affect as a function of their gender?
+**ICC:** how much variance is between-person?
+
+## ESM can capture non-natural variation
+
+- **Predictable events:** before and after a known event (e.g., exam grades; Kalokerinos et al., 2019).
+- **Manipulations:** effects of a stress induction in daily life (Koval & Kuppens, 2012).
+- **Interventions:** e.g., mindfulness and emotion differentiation (Van der Gucht et al., 2019); **ecological momentary interventions** deliver support in real time.
+
+## Research questions and statistical models
+
+- Each type of question corresponds to a statistical model.
+- In Section 13 we return to three of them, using real data.
+
+# 3. Designing an ESM Study
+
+## ESM study parameters
+
+- **Study duration**, **assessment frequency**, **sampling scheme**, **questionnaire length** and **study device**.
+- Each decision interacts with the others and affects data quality.
+- No one-size-fits-all: recommendations exist, but the research question decides.
+
+## Study duration
+
+- **Number of days** the protocol lasts, typically one to two weeks.
+- How fast is change expected: minutes, days, a year?
+- Sample both weekdays and weekends, unless the question is day-specific (e.g., weekend drinking).
+- Rare behaviours need longer periods, or **measurement bursts** (e.g., three one-week waves over a year).
+
+## Assessment frequency
+
+- **Number of assessments per day** (beeps, prompts), typically 5–10.
+- Depends on the timescale: sleep quality once each morning; mood several times a day.
+- Too few assessments miss events and non-linear change; too many lower compliance.
+- Also decide the **start and end of the day** and the **interval between prompts**.
+
+## Sampling schemes
+
+| Scheme | Prompts | Pros | Cons |
+|---|---|---|---|
+| Fixed | Set times | Predictable, good compliance | Participants anticipate prompts |
+| Random | Anywhere in the day | High ecological validity | Burdensome, uneven intervals |
+| Semi-random | Random within blocks | Balances both | Most common choice |
+| Event | After an event | Captures rare events | Selection and recall bias |
+
+## Event-contingent sampling
+
+- Suited to rare or specific events (e.g., panic attacks, binge eating).
+- Requires engaged participants; compliance may vary.
+- Participants choose which events to report, and report them retrospectively.
+- No information between events, and burden may add to already difficult moments.
+
+## Questionnaire length and response times
+
+- **Length:** no gold standard (e.g., 13–60 items); longer questionnaires lower data quality.
+- **Response delay:** how long participants have to start; long delays add recall and selection bias.
+- **Completion time:** very fast or very slow responding may signal low accuracy.
+
+## Study device
+
+- **Smartphone apps:** record responses, timing and, with consent, context such as location.
+- Alternatives: paper diaries, phone calls, web links, study devices.
+- Paper risks **backfilling** and needs manual data entry.
+- Notifications from other apps may interrupt or distract.
+
+## Precision vs feasibility
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Balance assessment frequency, study duration and questionnaire length to collect enough high-quality data **for your question**, while keeping burden manageable.
+
+:::
+
+::: {.column width="50%"}
+
+![](images/data_quality_vs_quantity.png){width=65% fig-alt="Plot of data quantity vs. data quality"}
+:::
+
+::::
+
+## Indicators of data quality
+
+- **Compliance:** proportion of prompts completed; problematic when missingness is systematic.
+- **Attrition:** participants not completing the protocol; may bias the sample.
+- **Careless responding:** check with attention items and post-hoc screening.
+
+## Tailoring the design
+
+- **Sample:** clinical groups may sleep poorly and miss more prompts; younger people comply less; older people may be less familiar with technology.
+- **Construct:** frequent events need shorter periods; rare ones longer periods or event sampling.
+- **Timescale:** the interval between prompts should be shorter than the time it takes the phenomenon to change.
+
+## Design and statistical analysis
+
+- **Between-person questions** need more participants.
+- **Within-person questions** depend more on study duration and assessment frequency.
+- Allow for missed prompts by slightly oversampling.
+- Check the assumptions of the planned models (e.g., equal intervals, stationarity).
+
+## Equal intervals
+
+- Some models assume the **same time** between consecutive prompts.
+- *Example:* in an autoregressive model, carry-over from one beep to the next is a single number, but should differ after 30 minutes vs 3 hours.
+- **Design:** fixed schemes keep intervals equal; semi-random schemes and missed prompts do not. Alternatively, use **continuous-time models**.
+
+## Stationarity
+
+- Many models assume a **stable process**: mean, variance and autocorrelation stay similar over the study.
+- *Example:* positive affect drifting down over two weeks (fatigue, life events) biases models that assume a stable mean.
+- **Design:** longer studies are more at risk. Plan to check for trends, and model time or remove the trend.
+
+## Final remarks on design
+
+- All parameters interact: a shorter questionnaire may allow more prompts or days.
+- **Pilot your study:** interview participants, test the app, simulate data and analyses.
+
+# 4. Questionnaire Design
+
+## Define the target construct
+
+- Choose constructs that **fluctuate**: 'Are you sad right now?', not 'Are you left-wing?'.
+- Distinguish **states** from **traits**; adding 'at the moment' is not enough.
+- Focus on the **momentary level**: minutes to hours, not weeks.
+- Assumed-stable constructs may fluctuate; the ICC can test this (Section 13).
+
+## ESM Item Repository
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+The **ESM Item Repository** (esmitemrepository.com; Kirtley, Eisele, et al., 2025) holds thousands of ESM items. Consult it before writing new items, and consider contributing if you can.
+
+:::
+
+::: {.column width="50%"}
+
+![](images/item_repo.png){width=100% fig-alt="Using the ESM repository"}
+:::
+
+::::
+
+## Time frames of questions
+
+- **Momentary:** 'How happy are you right now?'
+- **Short interval:** 'Since the last beep, did you experience a panic attack?'. These suit events that are rare, that unfold over time, or during which people cannot respond (e.g., a panic attack).
+- But longer intervals add recall bias and blur timing, turning concurrent associations into lagged ones - plan carefully. 
+
+## Item wording recommendations
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+1. Short and to the point.
+2. No extreme wording.
+3. Implicit rather than explicit (explicit questions may trigger or mislabel the state, e.g., asking about intrusive thoughts may prompt them).
+4. Avoid negative wording.
+
+:::
+
+::: {.column width="50%"}
+
+5. No technical jargon.
+6. No double-barrelled items (e.g., "did you experience this... and also that...?")
+7. Make sense in every situation (e.g., not "How is work going?" at weekends).
+8. Unambiguous.
+
+:::
+
+::::
+
+## Response options and item order
+
+- **Continuous** (visual analogue), **Likert** (7-point is common) or **categorical** options.
+- **Single items** are efficient but limited in breadth.
+- **Order:** ask about states (thoughts, feelings) first; then facts (location) or traits. Feelings shift quickly and can be primed by earlier questions (e.g., being reminded you live alone may make you feel lonelier).
+- Group items sharing a response format; consider randomising to avoid automatic responding.
+
+## Length, control items and review
+
+- Aim for **under three minutes** per questionnaire (Kimhy et al., 2012).
+- Use **branching** so participants only see relevant items.
+- Attention checks help protect data quality.
+- Review items with experts, people with lived experience, cognitive interviews and pilots.
+
+## Reliability and validity
+
+- ESM measures have **between-person** and **within-person** reliability, which can differ.
+- Approaches: multilevel factor analysis, dynamic SEM, generalisability theory.
+- Person-specific reliability is possible with enough observations.
+
+# 5. Ethical Issues
+
+## Ethical issues in ESM
+
+- Intensive, repeated, real-time data raise specific challenges: inclusivity, confidentiality, researcher responsibility, burden, reactivity and regulation.
+- **Inclusivity:** the digital divide; apps may not run on all phones and can drain battery and data.
+
+## Confidentiality and open data
+
+- Participants may report stigmatised or illegal behaviours: protect anonymity.
+- Researchers may have a **duty of care**; explain this beforehand.
+- Follow privacy law (e.g., GDPR).
+- Open data needs de-identification and **a priori** consent (template: osf.io/g4jfv).
+
+## Preregistering existing ESM data
+
+- **Preregistration** fixes hypotheses and analyses *before* seeing the data, separating confirmatory from exploratory results.
+- Pre-registration template (Kirtley, Lafit, et al., 2021)
+- Many researchers reuse large ESM datasets, so it is hard to show which data they had already seen. **DROPS** (Data cuRation for OPen Science; Kirtley et al., 2020) releases only the requested variables, with a timestamped receipt of who accessed what, and when.
+- Consider sharing your materials, code, and items where appropriate. 
+
+## Researcher responsibility
+
+- Risk is higher when sampling at-risk behaviours (e.g., self-harm, eating disorders).
+- Decide beforehand (Jacobson et al., 2020):
+    - **Will** we intervene? 'Hot questions' with thresholds.
+    - **How?** Pop-up support information, or direct contact.
+    - **Who?** Trained staff or clinicians on call to intervene.
+
+## Burden and reactivity
+
+- ESM is feasible across many clinical populations.
+- Longer questionnaires are felt as more burdensome than more frequent prompts (Eisele et al., 2020).
+- Repeated questioning about suicide did not increase suicidal thoughts (Coppersmith et al., 2022; Law et al., 2015).
+- Dynamic challenges need dynamic ethics, not one-size-fits-all approaches.
+
+# 6. Briefing and Debriefing
+
+## Informing participants
+
+- Describe content in general terms (emotions, activities, company) without revealing hypotheses.
+- Give the number of daily prompts, not their timing.
+- Ask participants to answer about the moment **just before the notification** to capture lagged associations.
+- Practise with the app, and call on **day two** to check progress.
+
+## Briefing checklist to go through with participants
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Purpose of the study.
+- Every item, one by one.
+- Recommend responding immediately or ASAP.
+- As to keep normal routines, don't adapt on purpose.
+
+:::
+
+::: {.column width="50%"}
+
+- Describe frequency of prompts.
+- Suggest practising with the app.
+- What to do if problems arise.
+- Check for upcoming special events in participants' lives, if any.
+
+:::
+
+::::
+
+# 7. Introduction and Planning
+
+## Why PIEL?
+
+* [PIEL Survey App](https://pielsurvey.org/) collects data from participants in their daily lives for experience sampling (ESM) research.
+* **Free**, multiplatform (Android and iOS), and EU and UK [GDPR-compliant](https://pielsurvey.org/piel-data/confidentiality/).
+* Scheduled (*signal-contingent*) and run-once (*event-contingent*) surveys, four question formats, randomisation and reminders.
+* Runs locally, with no external server or database required.
+* Used at [more than 50 institutions](https://pielsurvey.org/profile/survey-experience-sampling-method/) worldwide.
+
+## Getting started
+
+* Download the PIEL app from Google Play or the App Store.
+* The app requires a **control file**: a text file with a `.survey` extension that sets the content and scheduling of one or more surveys.
+* Once imported, the control file creates a project on the app's home screen.
+* The same control file works on both Android and iOS.
+* See the [quick start](https://pielsurvey.org/tutorials/quick-start/install/), [instructions](https://pielsurvey.org/instructions/) and [FAQ](https://pielsurvey.org/faqs/).
+
+## Participants and data
+
+* Ideally, include a subject ID in every participant's control file; it's easily automated (e.g., with an R loop).
+* Without one, participants are asked for an ID when starting, so you must tell them which ID to use.
+* Data are usually collected by email: after each run-once survey, or at the end of a scheduled study.
+* Results are added progressively, so the latest data file contains all previous data.
+
+## From testing to deployment
+
+* **Test internally** in test mode: an essential step!
+* **Instructions**: app download, survey import, device setup, start time, emailing results ([template](https://pielsurvey.org/instructions/overview/participant-information/)).
+* **Ethics**: see [PIEL's confidentiality information](https://pielsurvey.org/profile/confidentiality/).
+* **Pilot**: test questions, survey behaviour and instructions. Don't skip!
+* **Deploy**: email the control file and instructions; keep in regular contact with participants.
+
+## Device setup for participants
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Turn on sound and vibration, and avoid "Do not disturb" unless PIEL is exempted.
+* Android: set battery usage to "Unrestricted", and don't swipe the app away from "Recent Apps".
+* Don't uninstall the app or delete its data from Settings.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/survey_setup_1.png){width=115%}
+:::
+
+::::
+
+# 8. Running Surveys and Data
+
+## Importing the control file
+
+* Most researchers send the control file by email (messaging and file sharing also work).
+* On the device, long-press the attachment and tap the PIEL Survey icon (tap "More" if it isn't shown).
+* On iOS, a short tap opens the file as text; then tap the "Share" button.
+* Errors in the control file trigger an error message on import; most are clear and quick to fix.
+
+## The home screen
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Tap a project to make it active; the button reads "Start Run-once Survey" or "Start Scheduled Survey".
+* The "Test" button is highlighted if `can-test` is enabled.
+* The blue action arrow lets participants email, share, or delete the data.
+* Swipe a project left and tap "Delete" to remove it.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/home_1b.png){width=125%}
+:::
+
+::::
+
+## Running a survey
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Scheduled surveys: the app sleeps until a survey is due, then triggers a sound, notification and icon badge.
+* If `max-duration` is set and time runs out while the app is in the background, the survey closes and saves partial data.
+* After a run-once or final scheduled survey, a prompt offers to send the data.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/run_survey_1.png){width=125%}
+:::
+
+::::
+
+## Exporting data
+
+* Email is the default and recommended method; it needs an email account set up on the device.
+* A prompt to email results "now or later" appears after a run-once survey, or after the final scheduled survey.
+* To send later, tap the arrow next to the project name; each survey's data file is attached automatically.
+* Data go to `author-email`, or to an address the participant enters if it was left blank.
+
+## The data file
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Line 1: survey name and Install ID; line 2: author; line 3: subject ID; line 4 is blank.
+* Each run then takes three lines: headings, responses, and response timestamps.
+* Scheduled surveys give one file per survey (a project may have several, e.g., first, last, and contingent surveys); run-once surveys give one per ID used.
+* The [PIEL Data app](https://pielsurvey.org/piel-data/) helps merge files (R or Python also work).
+
+:::
+
+::: {.column width="40%"}
+
+![example of data file](images/data_file_1.png){width=125%}
+:::
+
+::::
+
+# 9. The Control File
+
+## Creating the control file
+
+* Edit it in Notepad (Windows), TextEdit (Mac), or another plain-text editor.
+* Save it with a `.survey` extension and UTF-8 encoding; fix the extension manually if your software changes it.
+* Three sections, in this order: **project settings**, then one or more **surveys** (each starting with `%SURVEY`), each containing **questions**.
+* AI can draft a first control file: ask it to follow the [PIEL instructions](https://pielsurvey.org/instructions), then check and fine-tune the result.
+
+## Syntax rules
+
+* Commands are case-sensitive, and each goes on a new line.
+* Many commands are optional and have defaults.
+* Comment out lines with `#`, placed at the very start of a line.
+* A vertical bar `|` separates arguments; it needs no spaces around it, and it must never begin or end a line.
+* Do not use `%` followed immediately by a letter in question text.
+
+## Project information
+
+The first section of the workshop file:
+
+```markdown
+project-name|PIEL Survey App workshop
+author|Dr Emanuele Fino
+author-email|e.fino@qub.ac.uk
+placeholder-message|Nothing for the moment, but thank you for checking!
+can-test|1
+compliance-display|1
+```
+
+`project-name` and `author` appear on the home screen; data are sent to `author-email`.
+
+## subject-id
+
+* A unique identifier for each participant's surveys; if missing, the app asks for one on first run.
+* Maximum 200 characters; shown in full in the data, but truncated to 20 characters in the data file name.
+* `%RANDOM` gives each device a random number, but **cannot be used to identify participants**.
+* Take-home message: choose a simple `subject-id`.
+
+```markdown
+subject-id|0001
+```
+
+## can-test
+
+* Enables testing once the control file is installed (on by default).
+* Tapping "Test" sends a notification after 10 seconds; with several scheduled surveys, one per survey, in alphabetical order, 1 minute apart.
+* Disable it for the actual study.
+
+```markdown
+can-test|1
+```
+
+## Between surveys
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* `placeholder-message` is shown when participants open the app between survey runs.
+* `compliance-display|1` shows completed surveys out of all scheduled surveys.
+* `compliance-display|2` shows completed surveys out of past scheduled surveys only.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/placeholder_1.png){width=100%}
+
+:::
+
+::::
+
+## Practice 1: project information
+
+Edit the project information in your workshop file:
+
+1. Change `project-name` and `author` to your own details.
+2. Add a `subject-id` line with the ID `001`.
+3. Change the placeholder message to "Thank you for your time".
+4. Switch `compliance-display` from `1` to `2`. What will change for participants?
+5. Leave `can-test|1`: we need it for the rest of the workshop.
+
+## Solution 1: project information (1/2)
+
+```markdown
+project-name|My ESM project
+author|Dr Jane Smith
+author-email|e.fino@qub.ac.uk
+subject-id|001
+placeholder-message|Thank you for your time
+can-test|1
+compliance-display|2
+```
+
+## Solution 1: project information (2/2)
+
+* With `2`, participants see completed surveys out of those scheduled **so far**, not out of the whole study.
+* Nothing changes yet: the workshop survey is run-once, so there is no schedule to count. You will see it once a survey is scheduled.
+
+# 10. Survey Information
+
+## The survey block
+
+Each survey starts with `%SURVEY`. In the workshop file:
+
+```markdown
+%SURVEY
+can-run-once|1
+name|Survey test
+run|*|0900,1200,1500,1800,2330
+run-for|7
+max-delay|600
+reminders|120,240,360,480,599
+exit-message|5|Thank you!
+```
+
+## Scheduled vs. run-once surveys
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* A **run-once survey** (`can-run-once|1`) is started by the participant, as many times as needed.
+* A **scheduled survey** (`can-run-once|0`) is presented at set times; the participant does NOT choose the timing.
+* Always set `can-run-once` explicitly in every survey block.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/scheduled_vs_runonce.png){width=125%}
+
+:::
+
+::::
+
+## Why the workshop file is run-once
+
+* The workshop file contains a full schedule (`run`, `run-for`, `max-delay`, `reminders`)...
+* ...but `can-run-once|1` keeps the schedule switched off.
+* This lets everyone start and test the survey right now, as often as needed.
+* In class, we will switch it to `can-run-once|0` and watch the schedule run.
+
+## Starting the schedule
+
+* `start-day` sets **the weekday** the schedule begins (1 = Monday); `start-date` sets **a future date** (dd/mm/yyyy). Not both.
+* `run-for` sets how many days the schedule stays active; seven or more days ensure every scheduled weekday occurs at least once.
+
+```markdown
+start-day|1
+run-for|7
+```
+
+## Important: starting the schedule
+
+**With neither start-day nor start-date specified, the schedule begins the day the participant taps “Start”, provided the first scheduled time has not passed. Otherwise, it begins on the next scheduled day, ensuring a complete daily schedule.**
+
+## run
+
+* Days: 1 = Monday to 7 = Sunday; `*` means every day; separate several days with commas.
+* Times: 24-hour clock, no punctuation (`1230`, not `12:30`).
+* A range (`1800-2000`) schedules one run at a random time within it; fixed and random times can be mixed.
+* Multiple `run` lines allow different schedules on different days.
+
+```markdown
+run|*|0900,1200,1500,1800,2330
+run|1|0900,1200,1500,1800-2000,2200
+```
+
+## max-delay and reminders
+
+* `max-delay`: seconds the survey stays available after its notification. After that, it expires and a timestamped empty record is saved.
+* `reminders`: seconds after the notification at which local reminders are sent. They are cancelled once the survey is completed.
+* Reminders must come before the `max-delay`; 1-3 reminders are usually enough.
+
+```markdown
+max-delay|600
+reminders|120,240,360,480,599
+```
+
+## Other survey options
+
+* `exit-message|5|Thank you!` shows a message for 5 seconds after the last question.
+* `random-ranges|3-8,10-15` randomises the order of questions 3-8 and 10-15.
+* `max-duration|600` gives 600 seconds to finish once opened; unanswered items stay empty.
+* `position` places a run-once survey before (`1`) or after (`2`) a schedule, or on the placeholder screen (`4`).
+* `alert-sound|5` picks a sound from PIEL's [library](https://pielsurvey.org/instructions/survey-information/).
+
+## Practice 2: run the survey
+
+1. Email the workshop file to yourself and import it into the PIEL app.
+2. Tap the project, then "Start Run-once Survey".
+3. Answer the three questions; try going back and changing an answer.
+4. Watch the exit message: how long does it stay?
+5. Send the data to yourself, and start the survey a second time.
+
+## Solution 2: run the survey
+
+* Steps 1-3: if import fails, read the error message; it usually names the line to fix.
+* Step 3: after changing an answer, check the data file to see which answer was saved.
+* Step 4: the exit message stays for **5 seconds** (`exit-message|5|Thank you!`).
+* Step 5: the second data file contains **both** runs: results are added progressively, three lines per run.
+
+## Practice 3: write a schedule
+
+Keep `can-run-once|1` so you can still test, and rewrite the schedule:
+
+1. Weekdays (Mon-Fri): fixed runs at 1000 and 1400, plus one random run between 1700 and 2000.
+2. Weekends: one random run between 1100 and 1300.
+3. Run the study for 14 days.
+4. Make surveys expire after 15 minutes, with two reminders.
+
+## Solution 3: write a schedule (1/2)
+
+```markdown
+can-run-once|1
+run|1,2,3,4,5|1000,1400,1700-2000
+run|6,7|1100-1300
+run-for|14
+max-delay|900
+reminders|300,600
+```
+
+## Solution 3: write a schedule (2/2)
+
+* Weekdays: two fixed runs plus one random run; weekends: one random run.
+* 15 minutes = 900 seconds; both reminders come before the `max-delay`.
+* Total over 14 days: 10 weekdays × 3 + 4 weekend days × 1 = **34 surveys**.
+
+# 11. Survey Questions
+
+## Survey questions: the basics
+
+* Four question types: **List, Checkbox, Slider and Text.**
+* One question per screen; every type requires a response before "Next" or swiping is enabled, so questions cannot be skipped.
+* To allow "no response", add it as a response option.
+* Keep question text short: long text or many response options may need scrolling on small screens.
+
+## Writing a question
+
+* Start with the question number (from 1, in order, no gaps), then `|` and the question text.
+* Add `%TYPE` and the type (`list`, `checkbox`, `slider` or `text`), then response options, each preceded by `|`.
+* Optional: `%HINT` adds a hint in a smaller font, `%OPTIONS` customises sliders and text, `%NEXT` adds branching.
+
+```markdown
+3|Which drink would you have right now? %TYPE list |Coffee|Soda|Tea|Water|None of the above
+```
+
+## List questions
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Like single-answer MCQs: response options are shown as buttons, and only one can be chosen.
+* A green check mark shows the chosen response option; one must be chosen to move on.
+
+```markdown
+2|Where did you hear about the PIEL Survey? %TYPE list |colleague|publication|internet|other
+```
+
+:::
+
+::: {.column width="40%"}
+
+![](images/list.png){width=125%}
+
+:::
+
+::::
+
+## List questions: syntax
+
++-------+-----------------------------------------------------------------+----------------------------------+
+| Order | Element                                                         | Example                          |
++=======+=================================================================+==================================+
+| 1     | Question number                                                 | `2`                              |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 2     | Separator                                                       | `|`                              |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 3     | Question text                                                   | `Where did you hear about PIEL?` |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 4     | `%HINT` + hint text (optional; empty removes default hint)      | `%HINT Choose one`               |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 5     | `%TYPE` + type                                                  | `%TYPE list`                     |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 6     | Response options, each preceded by `|`                          | `|colleague|internet|other`      |
++-------+-----------------------------------------------------------------+----------------------------------+
+| 7     | `%NEXT` + question number or `END` (optional), after its        | `|other %NEXT 4`                 |
+|       | response option                                                 |                                  |
++-------+-----------------------------------------------------------------+----------------------------------+
+
+## Branching with %NEXT
+
+* Sends participants to a later question number, or to `END`; only forward branching is allowed, never into or out of a `random-ranges` range.
+* List and checkbox: add `%NEXT` after a response option. Text: add it after `%TYPE text`.
+* Checkbox: if chosen response options branch differently, the first `%NEXT` applies, so usually give them all the same target.
+
+```markdown
+3|Which drink would you have right now? %TYPE list |Coffee %NEXT 4|Tea %NEXT 4|None of the above %NEXT END
+```
+
+## Checkbox questions
+
+* Like list questions, but **several** responses can be chosen; at least one is needed to move on.
+* Checkbox questions show a default hint, which `%HINT` can replace.
+
+```markdown
+2|If you could have some food right now, which would you fancy? %HINT Choose as many as you like %TYPE checkbox |Cheeseburger|Dumplings|Pizza|Turkey roast|Tzatziki
+```
+
+## Checkbox questions: syntax
+
++-------+-----------------------------------------------------------------+------------------------------------+
+| Order | Element                                                         | Example                            |
++=======+=================================================================+====================================+
+| 1     | Question number                                                 | `2`                                |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 2     | Separator                                                       | `|`                                |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 3     | Question text                                                   | `Which food would you fancy?`      |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 4     | `%HINT` + hint text (optional; empty removes default hint)      | `%HINT Choose as many as you like` |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 5     | `%TYPE` + type                                                  | `%TYPE checkbox`                   |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 6     | Response options, each preceded by `|`                          | `|Pizza|Dumplings|Tzatziki`        |
++-------+-----------------------------------------------------------------+------------------------------------+
+| 7     | `%NEXT` + question number or `END` (optional), after its        | `|Pizza %NEXT 5`                   |
+|       | response option                                                 |                                    |
++-------+-----------------------------------------------------------------+------------------------------------+
+
+## Slider questions
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Participants move a thumb horizontally; the slider must be tapped or moved to continue.
+* With response options only, it gives a continuous rating from 0 to 1:
+
+```markdown
+1|How do you rate your experience? %TYPE slider |poor|average|great
+```
+
+:::
+
+::: {.column width="40%"}
+
+![](images/slider_2.png){width=125%}
+
+:::
+
+::::
+
+## Slider: discrete values and start
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Labels alone don't create discrete points: add `%OPTIONS steps:n`. Set the start with `start:left` or `start:right`; `%HINT` can hold the descriptors.
+
+```markdown
+1|How do you rate your experience? %HINT 1 (poor) to 5 (excellent) %TYPE slider %OPTIONS start:left, steps:5 |1|2|3|4|5
+```
+
+:::
+
+::: {.column width="40%"}
+
+![](images/slider_4.png){width=125%}
+
+:::
+
+::::
+
+## Slider questions: syntax (1/2)
+
++----------+---------------------------------------------+---------------------------------------------+
+| Order    | Element                                     | Example                                     |
++==========+=============================================+=============================================+
+| 1        | Question number                             | `1`                                         |
++----------+---------------------------------------------+---------------------------------------------+
+| 2        | Separator                                   | `|`                                         |
++----------+---------------------------------------------+---------------------------------------------+
+| 3        | Question text                               | `How do you rate your experience?`          |
++----------+---------------------------------------------+---------------------------------------------+
+| 4        | `%HINT` + hint text (optional)              | `%HINT 1 (poor) to 5 (excellent)`           |
++----------+---------------------------------------------+---------------------------------------------+
+| 5        | `%TYPE` + type                              | `%TYPE slider`                              |
++----------+---------------------------------------------+---------------------------------------------+
+
+## Slider questions: syntax (2/2)
+
++----------+---------------------------------------------+---------------------------------------------+
+| Order    | Element                                     | Example                                     |
++==========+=============================================+=============================================+
+| 6        | `%OPTIONS` (optional): `start:left/right`,  | `%OPTIONS start:left`. `ticks` only adds    |
+|          | `ticks:n`, `steps:n`, comma-separated       | visual markers to the slider. `steps` makes |
+|          |                                             | the slider snap to fixed points and is what |
+|          |                                             | is saved in the data, so participants can   |
+|          |                                             | only give a set number of answers.          |
++----------+---------------------------------------------+---------------------------------------------+
+| 7        | `%NEXT` + value ranges (optional),          | `%NEXT 0-50:5,50-100:END`                   |
+|          | **before** the response options             |                                             |
++----------+---------------------------------------------+---------------------------------------------+
+| 8        | Response options or values, each preceded   | `|1|2|3|4|5`                                |
+|          | by `|`                                      |                                             |
++----------+---------------------------------------------+---------------------------------------------+
+
+## Text questions
+
+* Open-ended: tapping "Type answer here" opens the keyboard. No default hint.
+* `%OPTIONS keyboard:` sets the keyboard: `normal` (default), `number`, `decimal`, `email`, `url`, or `phone`.
+
+```markdown
+4|What did you last eat? %HINT A brief description is fine %TYPE text
+5|What age are you? %TYPE text %OPTIONS keyboard:number
+```
+
+## Text questions: syntax
+
++-------+-----------------------------------------------+----------------------------+
+| Order | Element                                       | Example                    |
++=======+===============================================+============================+
+| 1     | Question number                               | `5`                        |
++-------+-----------------------------------------------+----------------------------+
+| 2     | Separator                                     | `|`                        |
++-------+-----------------------------------------------+----------------------------+
+| 3     | Question text                                 | `What age are you?`        |
++-------+-----------------------------------------------+----------------------------+
+| 4     | `%HINT` + hint text (optional)                | `%HINT In years`           |
++-------+-----------------------------------------------+----------------------------+
+| 5     | `%TYPE` + type                                | `%TYPE text`               |
++-------+-----------------------------------------------+----------------------------+
+| 6     | `%OPTIONS keyboard:` + keyboard (optional)    | `%OPTIONS keyboard:number` |
++-------+-----------------------------------------------+----------------------------+
+| 7     | `%NEXT` + question number or `END` (optional) | `%NEXT 7`                  |
++-------+-----------------------------------------------+----------------------------+
+
+## The workshop questions
+
+```markdown
+1|How hungry do you feel right now, on a scale from 0 (not hungry at all) to 7 (starving)? %TYPE slider |1|2|3|4|5|6|7
+2|If you could have some food right now, which of the following would you fancy? You can choose as many as you like %TYPE checkbox |Cheesburger|Dumplings|Pizza|Turkey roast|Zatziki
+```
+
+## The workshop questions
+
+```markdown
+3|Which of the following drinks would you have right now? You can choose only one, the one that you would fancy the most %TYPE list |Coffee|Soda|Tea|Water|None of the above
+```
+
+Which type is each question? What would you change?
+
+## Practice 4: text and branching
+
+1. Add question 4: "Why did you choose that drink?" as a text question.
+2. Add question 5: "How many glasses of water have you had today?" with a number keyboard.
+3. In question 3, branch "None of the above" to question 5, skipping question 4.
+4. Run the survey twice, choosing a different drink each time.
+
+## Solution 4: text and branching (1/2)
+
+```markdown
+3|Which of the following drinks would you have right now? You can choose only one, the one that you would fancy the most %TYPE list |Coffee|Soda|Tea|Water|None of the above %NEXT 5
+4|Why did you choose that drink? %TYPE text
+5|How many glasses of water have you had today? %TYPE text %OPTIONS keyboard:number
+```
+
+## Solution 4: text and branching (2/2)
+
+* "None of the above" jumps to question 5; any other drink leads to question 4, then 5.
+* Response options without `%NEXT` simply continue to the next question.
+
+## Practice 5: add a validated scale
+
+1. Add the GAD-7 items to your survey, as sliders with discrete values from 0 to 3:
+https://novopsych.com/wp-content/uploads/2023/03/Generalised-Anxiety-Disorder-Assessment-GAD-7.pdf
+2. Put the response descriptors in a `%HINT`, or in a text question that introduces the scale.
+3. Randomise the order of the GAD-7 items only, with `random-ranges`.
+4. Check that question numbers have no gaps or duplicates.
+
+## Solution 5: add a validated scale (1/5)
+
+```markdown
+6|Feeling nervous, anxious, or on edge %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+7|Not being able to stop or control worrying %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+```
+
+## Solution 5: add a validated scale (2/5)
+
+```markdown
+8|Worrying too much about different things %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+9|Trouble relaxing %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+```
+
+## Solution 5: add a validated scale (3/5)
+
+```markdown
+10|Being so restless that it is hard to sit still %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+11|Becoming easily annoyed or irritable %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+```
+
+## Solution 5: add a validated scale (4/5)
+
+```markdown
+12|Feeling afraid, as if something awful might happen %HINT 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day %TYPE slider %OPTIONS steps:4 |0|1|2|3
+```
+
+* Questions 1-5 are already used, so the GAD-7 items are numbered **6-12**: no gaps, no duplicates.
+* Add `random-ranges|6-12` to the survey settings, before question 1: it randomises the GAD-7 items only.
+
+## Solution 5: add a validated scale (5/5)
+
+* The descriptors sit in `%HINT`; the time frame ("over the last 2 weeks") belongs in the participant instructions.
+* A hint is better than an introductory text question here: a text question needs a typed answer before participants can move on.
+* With `steps:4`, PIEL saves 0, 0.33, 0.67 or 1: multiply by 3 for 0-3 scores.
+* The GAD-7 asks about the last 2 weeks; in ESM, consider whether this time frame suits repeated daily surveys, as changing it affects validity.
+
+# 12. Preparing ESM Data
+
+## Data structure
+
+- **Long format:** one row per beep per participant.
+- *Example:* 100 participants × 60 beeps = 6,000 rows.
+- Identifier variables extend this to complex designs (e.g., measurement bursts).
+- Tools for preprocessing: preprocess.esmtools.com.
+
+## Example dataset
+
+- `viechtbauer2026_data_esmda_example.csv`
+    - 328 participants: 112 controls, 109 with depression, 107 with psychosis.
+    - 10 beeps a day for 6 days (60 beeps), semi-random within 90-minute blocks.
+    - **Positive affect:** mean of cheerful, relaxed and satisfied (1–7).
+    - **Event pleasantness:** −3 (very unpleasant) to +3 (very pleasant).
+
+## Data checks
+
+- Design variables (identifiers, timing) should **never** be missing.
+- Person-level variables must be constant within participants.
+- Check out-of-range values and branching items.
+- Screen **response delays**, very fast completion, and **compliance**.
+- **Sensitivity analyses:** rerun the analysis with different exclusion rules (e.g., compliance or delay cut-offs) to check that conclusions do not depend on them.
+
+## Data preparation
+
+- **Scale scores:** average the items of a scale at each beep (e.g., positive affect = mean of cheerful, relaxed and satisfied at that beep).
+- **Person means:** one value per person, added back to every row.
+- **Lagged variables:** copy the previous beep's value into the current row, never across participants or across the night (leave previous-day lag as NA).
+
+## Data visualisation
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+- Plots reveal patterns hard to see in tables.
+    - **Top:** positive affect over the study for individual participants, where each panel is one participant from a different group, i.e., p = psychosis, d = depression, c = control; positive affect at every answered beep over the six days.
+    - **Bottom:** its relationship with event pleasantness on the bottom. 
+
+:::
+
+::: {.column width="40%"}
+
+![](images/data_visualisation.png){width=40% fig-alt="example of ESM data visualisation"}
+
+:::
+
+::::
+
+# 13. Data Analysis: Multilevel Models
+
+## Why multilevel models?
+
+- Each person completes up to 60 beeps; responses from beeps obtained on the same person should normally be correlated. 
+- Ordinary regression treats every beep as independent and gives standard errors that are too small.
+- **Multilevel (mixed) models** separate what is stable **between persons** from what fluctuates **within persons**.
+
+## Two sources of variation
+
+- **Between-person:** people differ in their average positive affect (some are generally cheerful).
+- **Within-person:** each person fluctuates around their own average from beep to beep.
+- Every observed score combines both:
+
+> score = overall mean + person's deviation + this beep's deviation
+
+## The basic equation
+
+$$y_{ij} = \mu + u_i + \epsilon_{ij}$$
+
+- *y*~ij~: positive affect of person *i* at beep *j*.
+- μ: the overall mean.
+- *u*~i~: person *i*'s deviation from μ (**between-person**).
+- ε~ij~: beep *j*'s deviation from person *i*'s mean (**within-person**).
+
+## Assumptions and confidence intervals
+
+$$u_i \sim N(0, \tau^2) \qquad \epsilon_{ij} \sim N(0, \sigma^2)$$
+
+- Person deviations and beep deviations are **normally distributed** around 0, and independent of each other.
+- The model estimates their variances: τ² (between) and σ² (within).
+
+## Random intercepts and random slopes
+
+- **Random intercept** (*u*~0i~): each person has their own baseline.
+- **Random slope** (*u*~1i~): each person has their own effect of a predictor. *Example:* some people's mood rises a lot after a pleasant event, others' barely at all.
+- The model estimates the **average** effect and **how much people differ** (variance or SD).
+
+## Within- and between-person predictors
+
+- **Within-person predictors** change from beep to beep (e.g., event pleasantness); they can have random slopes.
+- **Between-person predictors** are constant for a person (e.g., diagnostic group, age); they cannot.
+- A **cross-level interaction** asks whether a between-person variable changes a within-person effect.
+
+## Model 1: How much is between-person?
+
+$$y_{ij} = \mu + u_i + \epsilon_{ij}$$
+
+- **Research question:** how much of the variance in positive affect is between-person (ICC)?
+- **jamovi (GAMLj3):** *Linear Models → Mixed Model*; dependent `pa`; cluster `id`; random *Intercept | id*.
+- **lme4:** `lmer(pa ~ 1 + (1 | id))`
+
+## Model 1: Results
+
+- Mean positive affect: μ = 4.55 (1–7 scale).
+- Between-person variance: τ² = 0.92. Within-person variance: σ² = 1.01.
+- **ICC** = 0.92 / (0.92 + 1.01) = **0.48**.
+- About half the variance is stable differences between people; half is fluctuation within people. This is key, as it means that both levels leave variance to explain and a multilevel model is appropriate. 
+
+## Model 3: Reactivity to events
+
+$$y_{ij} = (\beta_0 + u_{0i}) + (\beta_1 + u_{1i})\,\mathrm{eventpl}_{ij} + \epsilon_{ij}$$
+
+- **Research questions:** is positive affect higher when events are more pleasant (β₁)? Do people differ in this reactivity (*u*~1i~)?
+- β₀ is positive affect after a neutral event (eventpl = 0).
+
+## Model 3: In jamovi and lme4
+
+- **Covariates:** `eventpl`, with scaling set to *None* so 0 stays a neutral event.
+- **Random effects:** *Intercept | id* and *eventpl | id*, correlated.
+- **Comparison:** same model without *eventpl | id* (REML), to test the random slope.
+- **lme4:** `lmer(pa ~ eventpl + (1 + eventpl | id))`
+
+## Model 3: Results
+
+- After a neutral event, positive affect is β₀ = 4.30.
+- Each point of pleasantness adds β₁ = **0.19**, 95% CI [0.18, 0.21].
+- People differ in reactivity: slope SD = 0.11, χ²(2) = 184.7, *p* < .001.
+- People with higher baseline affect react less (*r* = −0.44).
+
+## Model 4: Does group change reactivity?
+
+$$y_{ij} = (\beta_0 + \beta_1\,\mathrm{dep}_i + \beta_2\,\mathrm{psy}_i + u_{0i})$$
+
+$$+ (\beta_3 + u_{1i})\,\mathrm{ev}_{ij} + \beta_4\,\mathrm{dep}_i\,\mathrm{ev}_{ij} + \beta_5\,\mathrm{psy}_i\,\mathrm{ev}_{ij} + \epsilon_{ij}$$
+
+- ev = event pleasantness; dep and psy = 0/1 group indicators (controls = 0 on both).
+- **Research questions:** do the groups differ in positive affect (β₁, β₂)? Do they differ in reactivity to events (β₄, β₅: **cross-level interactions**)?
+
+## Model 4: In jamovi and lme4
+
+- **Factors:** `status`, with **dummy** coding: each group is compared with controls.
+- **Fixed effects:** add `status ✻ eventpl` as an interaction.
+- **Random effects:** as Model 3; `status` cannot have a random slope.
+- **lme4:** `lmer(pa ~ status * eventpl + (1 + eventpl | id))`
+
+## Model 4: Results
+
+- After a neutral event, both groups report lower positive affect than controls: depressed −1.23, psychotic −0.81 (both *p* < .001).
+- Reactivity in controls: 0.14 per point (*p* < .001).
+- Depressed: 0.12 steeper, about double (*p* < .001). Psychotic: no reliable difference (0.03, *p* = .196).
+
+## Where to go next
+
+The accompanying guide covers six further models, step by step:
+
+- **Model 2:** between-person predictors on their own.
+- **Model 5:** separating within- from between-person effects.
+- **Models 6–7:** lagged and autoregressive (inertia) effects.
+- **Models 8–9:** group differences in dynamics, and time trends.
+
+# Thank you
