@@ -1,0 +1,1024 @@
+---
+title: "Designing, Conducting and Analysing Experience Sampling/Ecological Momentary Assessment Studies"
+author: "Dr Emanuele Fino, Queen's University Belfast"
+format:
+  pptx:
+    slide-level: 2
+    reference-doc: template.pptx
+---
+## Source
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Most of this content has been adapted or quoted directly from Myin-Germeys and Kuppens (2026). To keep the slides concise and readable, direct quotations are not individually marked; this acknowledgement applies to all such material. All content, including any errors or omissions, is the sole responsibility of the author of this presentation. A comprehensive list of references is provided in the original source.
+
+:::
+
+::: {.column width="40%"}
+
+![DOI: 10.2307/jj.29048691](images/guide.png){width=65%}
+:::
+
+::::
+
+# 1. Introduction
+
+## What are EMA/ESM?
+
+- Several names, same thing: 
+    - **Experience Sampling Methods (ESM)**, introduced by Csikszentmihalyi and Larson in their work on adolescent development (1984).
+    - **The term Ecological Momentary Assessment (EMA)** was launched at the beginning of the 1990s (Stone & Shiffman, 1994). In this presentation, we'll use ESM.
+
+## What are EMA/ESM?
+
+- Heterogeneous self-report diary techniques assessing mood, symptoms, context, and appraisals as they occur in everyday life.
+- High ecological validity as they allow to observe real-world phenomena as they unfold rather than experimentally control them.
+
+## Purpose of EMA/ESM
+
+- Measure **subjective experience** of the individual in real-world environments.
+- Obtain a **structured observation** of phenomena (e.g., mood, behaviour, etc).
+- Assess phenomena in **real time**, typically including more assessment points per day. 
+
+## Pitfalls of retrospective assessments
+
+- Retrospective recall is linked to the overestimation of positive or negative affect. 
+- Peak-and-end effect in memory retrieval. 
+- Aggregation over multiple contexts and times (e.g., anxiety scale may ask about past month while depression scale about last week). 
+
+## Pitfalls of naturalistic observation
+
+- Real-world behavioural observation may be useful to observe behaviour in context but: 
+- Is intrusive.
+- Fails to capture inner states.
+
+## Advantages of ESM 
+
+- **Ecological validity** divided into (Hermans et al., 2019):
+    - **Representativeness** refers to the similarity in content and experience of a task with the ‘real world’. ESM is high in representativeness (high in ESM).
+    - **Generalisability** to how well a task predicts associated outcome in real life. For ESM, this means asking: do we capture the right moments, do we focus on the right experiences, and how much is this telling us?
+    
+## Advantages of ESM 
+
+- ESM measures dynamic processes that occur when an individual interacts engages with an environment (de Haan, 2020) by adopting a **4E approach** (de Bruin et al., 2018): 
+    - **Embodied**, examining body-related states (e.g., arousal). 
+    - **Embedded**, recording responses to surrounding contextual stimuli.
+    - **Enactive**, measuring what people are doing and how actions influence each other over time. 
+    - **Extended**, using external tools like beeps or sensors to support recall.  
+
+## Advantages of ESM 
+
+- Distinction between **active vs. passive measurement** (e.g., through sensors and wearables).
+- In ESM, mental states, rather than objective health (e.g., steps, geolocation, temperature) matter the most.
+- The two can be complementary, but self-reports are perhaps more central in ESM.
+
+## Different types of ESM
+
+Different ESM types answer different research questions: 
+
+- Structured monitoring of specific experiences, typically about experiences at the moment of recording, at either pre-specified or random times. 
+- Time- or event-contingent, triggered by participants (e.g., after eating). 
+
+## Data structures and implications for modelling
+
+- ESM data are hierarchical - multiple assessments nested within a day nested within individuals. 
+- Implication for independence of measurement and statistical modelling. 
+- *Note:* ESM can also be used for individual case-studies (e.g., for investigating whether medication reduces depression in individual patients (Wichers et al., 2016).
+
+# 2. Types of research questions
+
+## What does ESM investigate?
+
+- Examine fluctuations in people's experiences, i.e., how they feel, think, or behave over time. 
+- From involving lower order drives such as sex or eating to higher faculties such as morality. 
+- These and can be studied in relation to mundane or more complex and profound contexts and events.
+
+## Research questions answered with ESM
+
+![](images/research_questions.png){width=100%}
+
+## I. One time-varying variable - examples
+
+- **a. Between-person:** Describe behaviour as a distribution of which the average personality score across repeated assessments is the most typical instantiation (Fleeson & Law, 2015).
+- **b. Within-person:** Do within-person fluctuations in conscientiousness show a linear increase in the general population throughout adulthood? (Roberts et al., 2006)
+- **c. ICC:** What is the proportion of variance attributable to individual differences in conscientiousness?
+
+## Between-person variation
+
+- **Between-person:** individual differences, i.e., how a person’s average score across repeated measurements deviates from the overall mean of all participants.
+- **Within-person:** how a person’s score at a given time or in a given context deviates from their own average across repeated measurements.
+
+## a. Between-person
+
+- How much do people differ from one another? 
+- Interest in individual differences, i.e., typical, habitual, "stable" forms of feeling, thinking and behaving, and average levels of variables.
+- *Example:* personality. Average levels are often assessed in cross-sectional trait questionnaires. ESM can examine their validity in relation to average levels obtained in daily life. 
+
+## b. Within-person
+
+- Once we have established some form of within-person variance, the next question is to examine this variance: What do within-person fluctuations look like? Specifically: 
+    - Do fluctuations follow a certain pattern over time (**functional form**)?
+    - Beyond being predicted by time, is a variable predicted by itself over time (**auto-correlation**)?
+    - Does it matter if a person feels good the first part of the day and bad the second part - or vice-versa (**order**)? 
+
+## b. Within-person
+
+**Functional form**
+
+- *Example:* how does mood more likely change during the course of a day, week, year, etc?
+- These fluctuations can be *linear*, e.g., steady increase of agreeableness through adulthood, or *non-linear*, e.g., the U-shaped relation between happiness and age. 
+- Beware of *elevation bias* - repeated subjective reports show higher values for the initial assessments, then  slight decrease, then they stabilise.  
+
+## b. Within-person
+
+**Auto-correlation**
+
+- Also known as self-predictability, time-dependency, or autocorrelation. 
+- *Example:* emotions often predict themselves at later times. 
+- Low/high auto-correlation indicates that a variable is/is not much affected by contextual or external factors.
+- Negative auto-correlation indicates oscillation. 
+
+## b. Within-person
+
+**Fluctuation order**
+
+- A person who feels good the first part of the week and bad the second part of the week shows the same variability and a very different pattern of fluctuations compared to a person who constantly alternates between feeling good and bad over the week.
+- Does this order matter to understand, say, adaptive behaviour? 
+
+## b. Within-person
+
+**Fluctuation order**
+
+- **Variance** does not take ordering into account.
+- **Instability** looks at the size of consecutive changes and therefore takes order into account.
+
+A sensible question may be which type of variability is most indicative.
+
+## b. Within-person
+
+- *Note:* It only makes sense to examine within-person variance for variables that fluctuate in time (e.g., mood across multiple times during a day). 
+- It wouldn't be a good use of resources to measure someone's height five times a day...
+
+## c. Intraclass correlation
+
+- Key question in ESM, in other words, what is **the amount of between-person variance over the total variance?**
+- Intraclass correlation coefficient (ICC), indicating a ratio of variances: between / (between + within).
+- The larger the ICC, the greater individual differences are, relative to within-person variation.
+- *Note: * the denominator also includes measurement error, which often cannot be observed. 
+
+## Summary
+
+- **Between-person:** questions about the distribution of one variable across repeated assessments.
+- **Within-person:** questions about the functional form of fluctuations in one variable.
+- **ICC:** What is the proportion of variance attributable to individual differences over the total variance. 
+
+## II. Multiple time-varying variables - examples
+
+- **d. Concurrent (same-time):** what are the concurrent within-person associations between momentary stress and both affective and psychotic symptoms in individuals with risk for psychosis (van der Steen et al., 2017). 
+- **e. Lagged (different-time):** to what extent self-esteem predicts the onset of a subsequent episode of paranoia (Thewissen et al., 2011).
+
+## d. Concurrent relationships
+
+- Examine how fluctuations in one variable correspond to fluctuations in another variable **measured at the same time.**
+- While most research relates variables from the same individual, this does not need to be the case.
+- When one has data from multiple individuals assessed at the same time points, one can study the relation between a variable in one person and a variable in another person over time (e.g., dyadic models).
+
+## e. Lagged relationships
+
+- Examine how one variable at one point in time is predictive of another variable **at subsequent time points.**
+- Does one variable predict some kind of behaviour at a later time, for example, negative mood now would predict non-suicidal self-injury. 
+- One can also examine to what extent a variable in one individual predicts a variable in another person over time (again, in dyadic research). 
+
+## Summary
+
+- **Concurrent:** how fluctuations in one variable correspond to fluctuations in another variable measured at the same time.
+- **Lagged:** how one variable at one point in time is predictive of another variable at the next point in time.
+
+## Person-level characteristics - examples
+
+- **Dimensionality and latent structure: ** examine the latent structure of commonly affect dynamic indices, showing distinct groupings of ways people differ/regularities in the observed patterns (Dejonckheere et al.,, 2019). 
+- **Moderation: ** examine the relation between perceived stress and cortisol as a function of risk for psychosis.
+
+## f. Dimensionality and latent structures
+
+- Chart the observed variation and investigate its underlying structure and organisation.
+- Examine the structure of individual differences (e.g., personaity, values, etc) and analyse overlap and distinctiveness.
+- Similar to traditional latent variable models but using intensive longitudinal data. 
+
+## g. Moderation
+
+- Understand observed variation by directly relating it to a third (person-level) variable like gender, trauma exposure, mental health risk, and many more. 
+- Typically using one or more person-level variables to understand within-persons relationship between two or multiple variables.
+- Similar to conditional process analysis or multiple-group approaches in structural equation modelling. 
+
+## Summary
+
+- **Dimensionality and latent structure: ** examine latent structures underlying longitudinal variation. 
+- **Moderation: ** understand within-persons relationships between two or multiple variables as a function of a third person-level variable. 
+
+## IV. Non-natural variation - examples
+
+- **Predictable events:** examine students’ emotions from several days before to a week after receiving their exam grades in first year (Kalokerinos et al., 2019). 
+- **Manipulation:** examine participants’ emotions in daily life before and after they were administered a classic stress manipulation (Koval & Kuppens, 2012). 
+- **Intervention:** examine the effect of a mindfulness-based intervention on individuals’ ability to differentiate negative emotions in daily life (Van der Gucht et al., 2019).
+
+## h. Predictable events
+
+- Use ESM to study people’s feelings, thoughts and behaviour before, during, or after specific events. Other relevant examples include studying the course of emotions following eating or over a pregnancy. 
+- This allows us to test hypotheses on anticipatory and regulatory processes in the context of life events.
+- This implies that the events must be predictable, but as we all know, not all that happens in life is predictable.
+
+## i. Manipulation
+
+- Rather than using predictable events, when events are not predictable or rare, researchers can create the events themselves.
+- This allows us to test manipulations beyond the lab, tracking how they are anticipated or responded to in everyday life.
+- Not everything can be manipulated though, so this approach is limited to a handful of events or situations. 
+
+## j. Intervention
+
+- Test the effects of interventions meant to benefit people’s everyday feelings, thoughts and behaviours.
+- Interventions typically predate an ESM study. 
+- Special types of intervention are when ESM provides personalised feedback based on responses or when interventions and their evaluation are in real time, as allowed by the use of smartphones in contemporary research (Ecological Momentary Interventions - EMI). 
+
+# 3. Designing an Experience Sampling Study
+
+## Designing an ESM Study
+
+- The design involves many decisions that can significantly impact data quality and our ability to answer substantive research questions. 
+- When designing an ESM study, there is no one-fits-all solution. 
+- Recommendations are available, however, research is still investigating the robustness of various standards. 
+
+## ESM study parameters
+
+Decisions regarding any of the following interact with other study parameters.
+
+- Study duration.
+- Assessment frequency.
+- Sampling scheme.
+- Questionnaire length.
+- Study device.
+
+## Study duration
+
+- Study duration refers to the **number of days that a given ESM protocol lasts.**
+- Typically varying between one and two weeks, but there are no gold standards and it depends on the research question. 
+- Is change expected to unfold from minute to minute vs. over a few days, a week, or a year? 
+
+## Examples
+
+- Investigating emotional states over two weeks, multiple times a day.
+- Investigating the relationship between students' alcohol consumption over two or three weekends and their emotional states. 
+- Investigating the relationship between mood and sexual activity over three assessment waves, each lasting one week. 
+
+## Study duration
+
+- When running an ESM study, **not all participants might start on the same day of the week** (e.g., some may start on a Monday, others on other days).
+- People engage in different activities on different days, with implications for psychological variables (e.g., emotions). 
+- **Sampling both weekdays and weekend days** in all participants, eliminating potential differences, is often recommended.
+
+## Study duration
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+However, that depends on the research question. If one were interested in studying, say, alcohol consumption in students, then, sampling should hopefully only be from Fridays to Sundays...
+
+:::
+
+::: {.column width="50%"}
+
+![](images/drinking_day.png){width=65%}
+:::
+
+::::
+
+## Study duration
+
+- When studying specific behaviours that are relatively infrequent (such as for instance, sexual activity), it may be necessary to extend the sampling period to increase the likelihood of capturing these (Serre et al., 2012).
+- Another option would be to use **multiple waves** (e.g., three one-week waves or **'assessment bursts'** over one year), which also facilitates the assessment of within-person change over a longer period. 
+- Need to balance design and feasibility. 
+
+## Assessment frequency
+
+- The **number of momentary assessments per day**, also referred to as time points, sampling occasions, notifications, beeps or prompts.
+- Typically, 5-6 per day. 
+- It mainly depends on what a meaningful frequency is for the topic of the study and whether the study investigates **macro-changes** vs. **micro-changes**. 
+- A higher number of assessments is usually associated with a decrease in compliance. 
+
+## Examples
+
+- For instance, if the topic of study is sleep quality, it is enough to assess this only once every morning. It would not make sense to ask this  multiple times a day. 
+- However, if the topic of study is emotional states, a higher sampling frequency is likely more
+informative.
+
+## Assessment frequency
+
+- High-intensity ESM captures **micro-level changes**, such as moment-to-moment shifts in affect, sometimes using up to 50 brief assessments daily.
+- Too few or widely spaced assessments may miss intervening events and states, leading to misleading associations between some recorded events and later states.
+- Too few assessments may also miss complex or non-linear patterns of change and lead to poor reliability. 
+
+## Assessment frequency
+
+- Two additional parameters:
+    - **Start point and end point of the day**, requiring to find out typical waking ours of our population.
+    - **Between-prompt interval**, dependent on the number of assessments and the start/end points (the more assessments, the smaller the interval) and the sampling scheme, discussed next.  
+
+## Sampling scheme
+
+- Defined as the way in which assessments are generated over the duration of a study. 
+- It can be **signal-contingent** (fixed, random, or semi-random) and **event-contingent** (triggered by the participant). 
+
+## Signal-contingent sampling - fixed scheme
+
+- In a **fixed** sampling scheme, assessments are generated at pre-determined and equally distributed time points (say, 9am, 12pm, 3pm, 6pm, 9pm). 
+    - **Pros:** They are predictable, likely leading to compliance, and meet the assumptions of several statistical models (although these are violated if participants can delay their responses). 
+    - **Cons:** Their predictability negatively impacts ecological validity, people may adapt their behaviour in the anticipation of the prompts. 
+
+## Signal-contingent sampling - random scheme
+
+- In a **random** sampling scheme, assessments are randomly generated within a single time interval over the day. Opposite pros/cons compared to the fixed scheme: 
+    - **Pros:** they are not predictable, thus ensuring higher ecological validity. 
+    - **Cons:** because they are not expected, it could be more burdensome for participants to keep up with the ESM protocol. It can also result in a very unequal distribution of assessments (e.g., too many in the morning), which in turn, could lead to uneven intervals. For this reason, it is not used often.
+
+## Signal-contingent sampling - semi-random scheme
+
+- In the **semi-random** scheme, assessments are randomly generated within multiple pre-defined time intervals (e.g., morning, afternoon, evening). It also allows for additional rules, like a min window of at least 30 minutes between two consecutive assessments.
+- Most commonly used because it combines the advantages of fixed/random schemes. 
+- It ensures predictability and ecological validity while keeping participant burden on check and increasing compliance.  
+
+## Event-contingent sampling 
+
+- **Pros:**
+    - Tailored for rare or specific events, with responses following the event.
+- **Cons:** 
+    - It requires a proactive and engaged participant.
+    - Depending on the event of interest, compliance may vary.
+    - Selection bias when participants decide on which event to include.
+    - It can pile on already burdensome events (e.g., panic attacks).
+    - Questions are answered retrospectively, which affects recall. 
+    - No information on what happens between events. 
+    
+## Combining sampling schemes
+
+- Most studies use time-contingent approaches. 
+- Some combine both fixed and semi-random sampling. 
+- Event-contingent, while theoretically appealing, remains rarely used due to the increased burden they place on participants. 
+
+## Questionnaire length
+
+- Number of items administered at each measurement occasion. 
+- No gold standard, studies vary from a few (e.g., 13 to 22; see de Vries et al., 2020) to many (e.g., 60; see Eisele et al., 2020). 
+- Longer questionnaires might lead to a lower data quality when there is discrepancy or poor balance between research question and number of items, frequency of assessment, and feasibility.  
+
+## Response times
+
+Two components: 
+
+- **Response delay**, i.e., how long participants have to initiate each questionnaire. Longer response delays can impact data quality, potentially increasing the likelihood of bias (sampling, self-selection, or recall).
+- **Completion time**, i.e., how long they have to complete it. Either longer or shorter completion times related to lower data accuracy too. Around 90 seconds per item may be appropriate (Meers et al., 2020).
+
+## Study device
+
+- Smartphones allow participants to complete assessments throughout the day. Apps can record responses, completion times and, with consent, additional information such as location.
+- Alternatives include paper questionnaires, phone calls, web surveys accessed through messaging links, and researcher-provided devices.
+
+## Study device
+
+- Paper questionnaires risk backfilling, where participants complete missed assessments later, and require manual data entry.
+- Familiar devices may reduce cognitive effort, but notifications, calls and other apps can distract participants or interrupt assessments.
+
+## Fine-tuning the ESM parameters 
+
+Two competing priorities:
+
+- *Precision*, i.e., getting the best possible data quantity and data quality to answer the research question.
+- *Feasibility*: Keeping the study manageable for participants and researchers.
+
+## Precision
+
+In an ideal world, a research would monitor people: 
+
+- Continuously, without intervals, like in a movie.
+- Non-obtrusively, without interfering with people's daily lives.
+- Implicitly, without needing them to reflect on the questions they are presented, eliminating any response bias. 
+- Unlimitedly, not having to make a priori selections of the constructs and measures being used.
+
+But is all that possible?
+
+## Feasibility
+
+Inherent trade-off between the quantity and quality of data we can collect:  
+
+- Repeated measurements can be burdensome, which should inform study duration.
+- We cannot impose measurements at any time of the day and how often we want. 
+- We need to carefully select the pool of items. 
+- If compensating participants, we need to carefully plan our sampling. 
+
+## The 'sweet spot' 
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+We should balance assessment frequency, study duration and questionnaire length to collect sufficient high-quality data **for our specific study**, while keeping participant burden manageable.
+
+:::
+
+::: {.column width="50%"}
+
+![](images/data_quality_vs_quantity.png){width=65%}
+:::
+
+::::
+
+## Indicators of data quality
+
+- **Compliance:** ratio of the number of measurement occasions completed over the total. Missing prompts can be problematic when systematic (e.g., missing every morning measurement) or when it depends on what is being investigated (e.g., failure to report about anxiety as potentially triggering).
+- **Attrition:** proportion of participants that does not reach the end of the protocol. If this is not completely random, the study sample may not represent the target population. 
+- **Careless responding:** when participants do not pay attention and answer carelessly. Can be checked with attention checks and post-hoc techniques. 
+
+## Factors that impact ESM parameters
+
+- Sample characteristics.
+- Construct features. 
+- Statistical analysis.
+
+## Sample characteristics
+
+- Importance of tailoring the ESM protocol to people with **specific needs and vulnerabilities**. For example, **clinical groups** typically do not sleep well, so prompting them early in the day may disrupt their sleep. They also tend to miss more measurement prompts and drop out more frequently (Rintala et al., 2019; Vachon et al., 2019). 
+- Evaluate the **developmental stage** of the population (e.g., age group). Younger participants are typically less compliant (Rintala et al., 2019) while older people may not be very familiar with technology. 
+
+## Construct features
+
+- Instances that occur frequently (e.g., eating) may need a shorter study period, while rare behaviours (e.g., binge-eating) will require longer study periods and potentially event-contingent sampling.
+- However, event-contingent sampling may not give real-time information about antecedents as participants only respond after the phenomenon takes place. One could modify the phrasing of an item (e.g., ‘did you have a panic attack since the last prompt?’) using time-contingent sampling, but that could lead to recall bias.
+
+## Construct features
+
+- Items matter, e.g., when studying non-suicidal self-injury in borderline patients, self-injure urges may be more prevalent than the act, and items should reflect that. 
+- States do not always co-occur at the same time, so the same scales or items may lead to measure different things at different times; this should be reflected in measures and items selection. 
+
+## Construct features
+
+- Timescales are also important, defined as how quickly a given phenomenon fluctuates or changes. *Example:*  to assess sleep quality, one morning assessment every day may be enough; mood fluctuations likely require multiple assessments per day, instead. 
+- In general, the time interval between consecutive measurements should be shorter than the rate of change of the phenomenon being investigated (Ram et al., 2017).
+
+## Statistical analyses
+
+- If mainly interested in **between-person associations**, you may need a larger sample.
+- It is therefore advisable to slightly oversample and stratify the sample on a variable of interest.
+
+*Example:*, when evaluating individual differences in everyday depression symptoms, a depression pre-screening can help recruit a sample with a wide and balanced range symptoms. 
+- It is advisable to oversample to ensure representati
+
+## Statistical analyses
+
+- However, when the focus is **within-person associations**, the most important parameters to consider are study duration and assessment frequency.
+- It is therefore advisable to anticipate a certain percentage of non-compliance and add slightly more assessments than those that are strictly needed.
+- Also important to ensure auto-correlation. When the interval between measurements is too low, we should have greater measurement frequency to predict a construct from its previous assessment sufficiently well. 
+
+## Statistical analyses
+
+- Finally, we should consider the assumptions of statistical models when designing a study. 
+- Some models require that the time window between consecutive measurement occasions is fixed, others that time series are stationary (i.e., *M* and *SD* remain about the same over time). 
+
+## Final remarks
+
+- **Interdependence between ESM parameters.** All these factors need be considered at the same time. For example, to ensure the protocol would not be too burdensome, the researchers could (and perhaps should) decrease the duration of the study and the questionnaire length.
+- **Pilot your study**! For example, conduct some interviews with participants, test the mobile app, simulate data and analyses before running the study. 
+
+# 4. Questionnaire Design and Evaluation
+
+## Define the target construct
+
+- **Identify dynamic constructs:** for example, 'Are you sad right now?' is a meaningful ESM items as emotions can vary. By contrast, 'Are you a left-wing' person is not, as political preferences are considered more stable.
+- **Traits and states:** Also, the same construct can be differentiated between traits and states 'Are you an impulsive person?' captures impulsivity as a more stable trait-like feature while 'Do you feel the urge to do things impulsively at the moment?' Note, however, that simply adding ‘at the moment’ is not sufficient.
+
+## Define the target construct
+
+- **Seize the momentary level:** The reference period for ESM items should focus on phenomena that range from minutes to hours. While 'I feel down right now' may be an appropriate question, it would not be appropriate to inquire about a depressive episode over the past week or month. 
+- Note that sometimes constructs are assumed to be static from a theoretical perspective while realistically they can fluctuate across time within individuals (e.g., personality). This can be tested statistically using ICC. 
+
+## ESM items
+
+::::{.columns}
+
+:::{.column width="50%}
+
+The **ESM item repository** (https://www.esmitemrepository.com/; Kirtley, Eisele, et al., 2025) is a publicly available item bank already containing thousands of ESM items. Consider consulting the item repository before setting up a new ESM study and contribute new items when possible
+
+:::
+
+:::{.column width="50%}
+
+![](images/item_repo.png){width=100%}
+:::
+
+::::
+
+## ESM items - time frames
+
+Two main options:
+
+- Refer to the **present moment**, e.g., 'How happy are you right now?').
+- Refer to a **specific short time interval**  e.g., 'since the last beep, have you had conversations with someone?’. Time intervals can also vary, e.g., 'since this morning', 'last night', 'in the last hour', etc. But not meaningful or suitable for longer intervals, like weeks or months. 
+
+## Items referring to a time interval - pros
+
+- Repeatedly ask participants whether they are currently engaged in, say, binge eating, would miss most occurrences. 
+- Several phenomena happen over time, not immediately. For example, emotion regulation typically occurs over the minutes or hours. 
+- Participant might be unable to respond immediately while while being in the state of interest (e.g., a dissociative state). 
+- Some behaviour needs to match the occurrence of the construct perfectly, e.g., for night sleep, it may be best referring to 'last night'.
+
+## Items referring to a time interval - cons
+
+- The larger the interval, the higher the likelihood of retrospective biases and undue influence of current mental state on the appraisals of past experiences. 
+- It is unknown when exactly the event or experience happened within that time interval unless assessed, or whether more than one event or experiences took place within the same interval.
+- The time reference used to assess one variable has also implications for the nature of its relationships with other variables. For example, if x is assessed momentarily and B retrospectively, the association will be mostly prospective. If we are interested in concurrent associations, both variables should be assessed momentarily.
+
+## Item wording - basic principles
+
+- Keep it short.
+- Avoid extreme wording to prevent data skewnewss. 
+- Explicit assessment is not always preferred.
+    - it may trigger what is trying to assess (e.g., intrusive thoughts). 
+    - it may not be the best way to assess what we want to assess (e.g., people do not always the insight to correctly codify their emotion). 
+    
+## Item wording - basic principles
+
+- Avoid negative wording where possible, and even more, double negations. 
+- Avoid technical or scientific jargon. When in doubt, run a test in your target group. 
+- Avoid double-barrelled items, i.e., items should only assess one and one thing only. 
+- Make sure questions are relevant for all your participants and across all possible situations of interest. 
+
+## Item wording - summary
+
+::::{.columns}
+
+::: {.column width="50%}
+
+1. Make them short and to the point.
+2. Avoid extreme wording.
+3. Consider implicit rather than explicit assessments where useful.
+4. Avoid negative wording where possible and double negation. 
+
+:::
+
+::: {.column width="50%}
+
+5. Avoid jargon. 
+6. Avoid double-barrelled items. 
+7. Questions should be relevant for all contexts
+8. Use unambiguous wording.
+
+:::
+
+::::
+
+## Respone options
+
+- **Continuous** scales can use visual analogue scales (VAS).
+- Likert for **discrete* scale options, including unipolar / bipolar. 7-point Likert scales are relatively common in ESM research (Hall et al., 2021).
+- Multiple or single-choice response options for **categorical.**
+
+## Single-item measures
+
+- Efficient and theoretically sound.
+- They avoid burden on participant while ensuring valid assessment.
+- However, limited in breadth, sometimes a brief or full scale may be required.
+
+## Item order
+
+- Start with questions about the most transient constructs (e.g., appraisals on thoughts, feelings), and end with questions about the most objective things (e.g., context, location, company).
+- Participants find it easier to respond when items follow the same order across repeated assessments. However, this can lead to automated responding, so randomisation may be a good idea. 
+- Group items that use the response options to avoid participants having to switch between scales and potentially make errors. 
+
+## Survey length 
+
+- A general guideline is that questionnaires should take no more than three minutes to fill, preferably less (Kimhy et al., 2012).
+- Shorter assessments are associated with higher compliance (Morren et al., 2009).
+- If possible, use branching or adaptive testing to limit administration burden, rather than asking all questions to everyone. 
+
+## Control items
+
+- One might want to use additional items to conceal the true study objective. For example, add happiness items in a study about sadness might help prevent participant reactivity and response bias. 
+- Control items like 'Did this question bother you?' can help to rule out alternative explanations for findings. - Attention checks can help increase data quality. 
+
+## Item reviewing
+
+- Review by subject experts.
+- Review by experts by lived experience.
+- Cognitive interviewing. 
+- Pilot testing.
+
+## Intraclass-correlation coefficient 
+
+Examine how much variance is due to between-person differences vs. within-person fluctuations.
+
+Very high ICCs indicate that the variable does not vary much within a person, making frequent assessments redundant.
+
+Bolger and Laurenceau (2013) indicated that an ICC between 0.2 to 0.4 is typical in ESM studies.
+
+## Different forms of validity and reliability
+
+- Investigate measurement validity using latent variable models, including multilevel factor analysis, dynamic structural equation modelling (DSEM) and latent Markov factor analysis.
+- Evaluate reliability using methods that account for repeated measurements, such as multilevel modelling, mixed-effects trait-state-occasion models and generalisability theory.
+
+## Different forms of validity and reliability
+
+- Decompose variance into relevant components, such as differences between individuals, occasions, time points and measurement error.
+- Distinguish between-person and within-person reliability, as these reflect different levels of measurement.
+- Consider person-specific reliability estimates when the sampling design and number of repeated observations permit.
+
+# 5. Ethical Issues
+
+## Ethical issues in ESM
+
+- The intensive, repeated and real-time nature of ESM raises specific ethical challenges.
+- Key areas: **inclusivity**, **confidentiality**, **researcher responsibility**, **participant burden**, **reactivity** and **regulation**.
+- *Note:* A consensus statement on ethical and safety practices for digital monitoring studies of suicidal behaviour is available (Nock et al., 2021).
+
+## Inclusivity
+
+- **Digital divide:** the gap between individuals with and without access to digital technology.
+- Smartphone ownership and internet access may be a barrier to participation, especially in low- and middle-income countries.
+- ESM apps do not work on all makes and models of smartphones, and can be battery- and data-'hungry'.
+
+## Confidentiality
+
+- Participants may report stigmatised (e.g., suicidal behaviour) or illegal behaviours (e.g., illegal substance use, underage drinking).
+- Anonymity and confidentiality are key when collecting sensitive information (Tourangeau & Yan, 2007).
+- **Manage expectations:** researchers have a legal duty of care regarding information disclosed during the study, especially by children and adolescents. This duty may differ by country or state.
+- Follow region-specific privacy legislation (e.g., GDPR in the UK and EU).
+
+## Open data
+
+- Open data increases transparency and reproducibility (Munafò et al., 2017), but is a thorny issue in mental health research due to privacy and identification concerns (Walsh et al., 2018).
+- Shared ESM data must be de-identified, and participants' consent must be obtained **a priori**.
+- Example consent texts for data sharing are available on the OSF (Soderberg et al., 2019; osf.io/g4jfv).
+
+## Registration and open materials
+
+- **Pre-/post-registration:** a specialised ESM registration template and tutorial are available (Kirtley, Lafit, et al., 2021).
+- **Registered Reports:** introduction, methods and analysis plan are peer-reviewed before data collection.
+- Large ESM datasets used by many researchers complicate registration. Data checkout systems such as **DROPS** limit data access and data-dependent decisions (Kirtley et al., 2020).
+- Share materials, code and items (e.g., via the ESM Item Repository; Kirtley, Eisele, et al., 2025).
+
+## Researcher responsibility
+
+- ESM participation is unlikely to cause adverse effects, but risk may be higher when participants are selected for at-risk behaviours (e.g., suicidal behaviour, eating disorders, substance use).
+- Before data collection, consider three questions (Jacobson et al., 2020):
+    1. **Will** we intervene?
+    2. **How** will we intervene?
+    3. **Who** will intervene?
+
+## 1. Will we intervene?
+
+- **'Hot questions':** items that immediately alert the researcher when a particular response is endorsed.
+- Thresholds are unlikely to be portable across studies and populations. Co-designing them with participants may be optimal.
+- Monitoring frequency, intervention criteria and the nature of the intervention should be explained in participant information and at briefing (informed consent).
+
+## 2. How will we intervene?
+
+- **Indirect:** a pop-up on the smartphone screen with details of local and national support services.
+- **Direct:** *Example:* researchers checked responses twice a day and phoned participants within 24 hours if responses gave cause for concern (Glenn et al., 2020).
+
+## 3. Who will intervene?
+
+- Hands-on monitoring requires adequate staffing, which becomes challenging as sample size increases.
+- Not all ESM researchers are clinicians: provide specialist training or collaborate with a clinician.
+- Collect contact details of participants' own clinicians at onboarding.
+
+## Participant burden
+
+- Feasibility and acceptability of ESM have been shown across many populations, e.g., psychosis, BPD, depression, suicidal ideation, NSSI, eating disorders, substance use and chronic pain.
+- However, ESM is intensive, and ethics committees often worry about burden on 'vulnerable groups'.
+- Longer questionnaires are perceived as more burdensome, but sampling frequency is not (Eisele et al., 2020). In short: **keep questionnaires short**.
+
+## Reactivity
+
+- Can repeated questioning induce thoughts and behaviours (Myin-Germeys et al., 2009) or change behaviour (Palmier-Claus et al., 2011)?
+- Low compliance may indicate reactivity, e.g., elevated distress (Kleiman et al., 2017). However, reasons for missed prompts need to be examined.
+- A frequently recurring concern of ethics committees.
+
+## Reactivity - evidence
+
+- Compliance was unrelated to study duration in people with recent suicide attempts (Husky et al., 2014). It was also unrelated to self-harm history in adolescents (Kirtley, Sohier, et al., 2025).
+- Repeated questioning about suicide did not change suicidal thoughts and behaviours (Law et al., 2015). Assessment frequency was not linked to increased suicidal ideation (Coppersmith et al., 2022), the strongest evidence to date of no iatrogenic effects.
+- Some participants even report benefits, such as greater introspection and awareness (Roth et al., 2017).
+
+## Reactivity - summary
+
+- Reactivity may be specific to particular populations or topics (van Ballegooijen et al., 2016).
+- Concerns appear largely unfounded. One-size-fits-all, static approaches to ethics are inappropriate.
+- **Dynamic challenges require dynamic solutions** (Kirtley, Sohier, et al., 2025).
+
+## ESM software: a medical device?
+
+- The EU (Regulation (EU) 2017/745, MDR) and the US have strict, differing definitions of medical devices.
+- Clinical use of ESM appears to fit both definitions, but exemptions are possible. For example, the US FDA exercises enforcement discretion for low-risk software (2019).
+- It is unclear whether the same applies in the EU. Many mental health apps fit the definition but are not classified as medical devices.
+
+# 6. Briefing and Debriefing
+
+## Informing participants - do's and don'ts
+
+- Describe the questionnaire in general terms (e.g., emotions, activities, social interactions) without revealing hypotheses.
+- *Example:* in a study on stress recovery, explain that you are interested in how people feel and behave in different situations.
+- Don't mention the response window, unless it is very short (e.g., < 2 minutes).
+- Mention the number of daily assessments, but not the time intervals (e.g., 90-minute blocks), to avoid changes to daily routines.
+
+## Informing participants - do's and don'ts
+
+- Use real-life examples and ask participants to complete a test questionnaire about that exact moment.
+- Repeat several times that responses should refer to the moment **right before the notification**.
+- Call participants on the **second ESM day** to check how things are going.
+
+## Briefing checklist
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**General**
+
+- Explain the purpose of the diary.
+- Go through every item one by one.
+- Repeat key points (e.g., keep the app with you).
+- Keep instructions positive and clear.
+
+**Conclusion**
+
+- Ask about participants' thoughts on the diary.
+- Discuss the upcoming period: routines vs. special events.
+
+:::
+
+::: {.column width="50%"}
+
+**Briefing**
+
+- Respond immediately, about the moment before the notification.
+- Keep normal daily and nightly routines.
+- Explain the assessment frequency.
+- Practise with the app.
+- Contact calls and procedure for problems.
+- Situations that may occur (e.g., questions from others).
+
+:::
+
+::::
+
+*Note:* Examples of briefing and debriefing materials are provided in Chapter 7 of the original source.
+
+# 7. Analysing ESM Data
+
+## Data structure
+
+- Preferred structure: **long format**, where each row is one assessment moment for one participant and columns are time-varying variables.
+- *Example:* 100 participants × 60 assessments = 6,000 rows.
+- Some variables may be measured once per day rather than at every beep.
+- Event-contingent designs do not yield a pre-planned number of rows.
+
+## Data structure
+
+- The long format extends easily to complex designs by adding identifier variables, e.g., for family members or for phases in **measurement-burst designs** (Sliwinski, 2008).
+- R packages and tools facilitate data management and preprocessing (e.g., Revol, Carlier, et al., 2024; Viechtbauer & Constantin, 2023; https://preprocess.esmtools.com/).
+
+## Example dataset
+
+- 328 participants, 10 questionnaires a day for 6 days (60 beeps), semi-random within 90-minute blocks.
+- Three groups:
+    - Healthy controls (*n* = 112).
+    - Lifetime depression with residual symptoms (*n* = 109).
+    - Psychotic disorder (*n* = 107).
+
+## Example dataset - variables
+
+- **Subject-level:** age, sex, mental health status.
+- **Time-related:** beep and response date and time, day number (1–6), beep number (1–10), assessment number (1–60), and beep and response time in minutes after midnight (e.g., 477 = 7:57).
+- **Response:** positive (3 items) and negative affect (6 items) on 1–7 scales; event (un)pleasantness (−3 to +3); being alone; pleasantness of company; preferring to do something else; coffee or alcohol since the last beep; location (home/other).
+
+## Data checks - design and subject variables
+
+- Design- and time-related variables (e.g., subject and phase identifiers, beep timing) should **never** have missing values, except response times for unanswered beeps.
+- Subject-level variables (e.g., age, sex) may be missing, but for either all or none of a participant's rows. They must be constant within participants.
+- Check all variables for out-of-range values.
+
+## Data checks - branching items
+
+- Check items whose presentation depends on a previous response.
+- *Example:* pleasantness of company should always be missing when participants reported being alone. This can be checked via a cross-tabulation.
+
+## Data checks - response times
+
+- **Response delay:** time between the beep and starting (or finishing) the questionnaire. Long delays raise concerns. *Example:* responses more than 15 minutes after the beep marked as missing, though this depends on the protocol.
+- **Completion time:** very fast completion of the questionnaire or of single items may indicate careless responding.
+
+## Data checks - compliance
+
+- Participants responding to very few beeps may only respond when convenient (e.g., at home, when not stressed), making their responses unrepresentative.
+- **Compliance rate:** responses / total beeps × 100%.
+- When applying selection rules, run **sensitivity analyses** to check whether conclusions change.
+
+## Data preparation - descriptives
+
+- In long-format data, **collapse to the subject level** before summarising time-invariant variables.
+- *Example:* to report the participants' mean age, first extract one age value per participant.
+
+## Data preparation - scale scores
+
+- Compute the sum or mean of items measuring a common construct at each beep.
+- Options for handling missing items:
+    - Set the mean to missing if any item is missing (simplest).
+    - Average the non-missing items, possibly requiring a minimum number.
+    - Impute missing values (more sophisticated).
+- Subject-level means of time-varying variables can also be computed and added back to the dataset.
+
+## Data preparation - lagged variables
+
+- A **lagged variable** takes the value from the previous beep: copy the variable and shift it down by one row.
+- A missing value at one beep produces a missing lagged value at the next.
+- Don't lag **across participants**: the last beep of one participant must not become the lagged value of the next.
+- Don't lag **across the night**: set the lagged value of the first beep of each day to missing.
+
+## Data visualisation
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Visualising data helps reveal patterns and subject-level differences that would be difficult to spot in the tabular form.
+
+The figures on the right show, respectively, positive affect over the course of the study for six randomly selected subjects (top), and the relationships between positive affect and pleasantness of event (bottom). 
+
+:::
+
+::: {.column width="40%"}
+
+![](images/data_visualisation.png)
+
+:::
+
+::::
+
+# 9. Statistical Methods for ESM Data
+
+Increasing levels of complexity: 
+
+**Variability in one variable:** Do people fluctuate in negative affect over time (within-person), and do they differ in how much they fluctuate (between-person)?
+**Group differences in variability:** Does that within- and between-person variability differ between patients and controls?
+**Within-person associations between variables:** When stress is higher than usual, is positive affect lower?
+**Group differences in associations between variables:** Is the stress–positive affect link stronger in patients than in controls?
+
+## Mixed-effects models
+
+- Method of choice for analysing ESM data. 
+- Also called **multilevel models** as they fit the nested structure of the data: 
+  - Level 1: repeated assessments.
+  - Level 2: participants.
+- Random effects let intercepts and slopes vary across people. 
+
+## Within- and between-person variability
+
+$y_{ij} = \mu + u_i + \epsilon_{ij}$
+
+- $y_{ij}$ is the **observed outcome** for individual $i$ at time $j$.
+- $\mu$ is the **grand mean,** i.e., the average outcome across all individuals and assessments (model intercept). $u_i$ is the **between-person deviation,** i.e., how much individual $i$'s average differs from the grand mean, constant across all assessment occasions for that individual. 
+
+## Within- and between-person variability
+
+$y_{ij} = \mu + u_i + \epsilon_{ij}$
+
+$\epsilon_{ij}$ is the **within-person deviation,** i.e., how much individual $i$'s observed outcome at time $j$ differs from their own expected average ($\mu + u_i$). 
+
+## Within- and between-person variability
+
+:::: {.columns}
+
+::: {column width = "60%}
+
+The figure on the right illustrates positive affect as reported by three participants. The larger points with the black outline correspond to the (estimated) subject-specific averages, which deviate from $\hat{\mu}$. The hat indicates that a parameter has been estimated from observed data, rather than representing its true (unknown) population value. The faint lines represent individual $\hat{\epsilon}_{ij}$s. 
+
+:::
+
+![](images/analysis_1)
+
+::: {column width = "40%}
+
+:::
+
+::::
+
+## Within- and between-person variability
+
+- Here, we are mostly interested in two quantities: 
+    - **Between-person variation** ($\tau^2$).
+    - **Within-person variation** ($\sigma^2$).
+
+## Within- and between-person variability
+
+**Between-person variation** ($\tau^2$).
+
+We assume that subject-specific averages are normally distributed and have mean equal to zero and variance to $\tau^2$ (i.e., $u_i ~ N(0,\tau^2)$). 
+
+The key question is: how much do people differ from each other with respect to their average positive effect ($u_i$)? 
+
+## Within- and between-person variability
+
+**Within-person variation** ($\sigma^2$).
+
+We also assume that deviations from subject-specific averages are normally distributed and have mean equal to zero and variance to $\sigma^2$ (i.e., $\epsilon_{ij} ~ N(0,\sigma^2)$). 
+
+The key question is: how much do individuals fluctuate around their typical levels of positive affect across assessment occasions?
+
+## Within- and between-person variability
+
+- When estimating any of these quantities we can (and should) also estimate their level of uncertainty, e.g., through standard errors (SE) and 95% confidence intervals (CI). 
+- Ninety-five percent CI can be computed as: 
+
+$\hat{\mu} \pm 1.96 SE |\hat{\mu}|$
+
+- This interval captures the true overall average level of positive affect in the considered population. 
+
+## Within- and between-person variability
+
+- This interval tells us something about the uncertainty of the estimated grand mean (${\mu}$). 
+- The grand mean represents the centre of the distribution of subject-specific expected means (these are the subject-specific or random intercepts, i.e., $u_i$). However, we still know nothing about the variance of these subject-specific intercepts. 
+
+## Within- and between-person variability
+
+To fully characterise their distribution, assuming a normal distribution, we need to incorporate its variance, i.e., $\hat{\tau}^2$:
+
+$\hat{\mu} \pm 1.96 \hat{\tau}$
+
+This new interval provides the range within which approximately 95% of the population's subject-specific expected means are distributed.
+
+## Within- and between-person variability
+
+- It should be noted that $\hat{\mu} + \hat{u}_i$ values are not observed individual means, which can be denoted by $\bar{y}_i$. Instead, $\hat{u}_i$ represents the best linear unbiased prediction (BLUP) of the individual's deviation from the grand mean. 
+- When individuals provide fewer observations, their observed means ($\bar{y}_i$) are generally less precise estimates of their underlying subject-specific means.
+
+## Within- and between-person variability
+
+- BLUPs account for this uncertainty through *shrinkage*: individuals with fewer observations generally have their predicted means pulled more strongly towards the estimated grand mean ($\hat{\mu}$), which would then be a more important piece of information. 
+
+## Within- and between-person variability
+
+- Subject-specific predicted means ($\hat{\mu} + \hat{u_i}$), in turn, represent the estimated centres of the distributions of individual observations across assessment occasions. Deviations from the underlying subject-specific means are represented by the within-person residuals ($\epsilon_{ij}$), whose variance ($\sigma^2$) is estimated by $\hat{\sigma}^2$.
+- Assuming normally distributed $\epsilon_{ij}$s, approximately 95% of an individual's observations are expected to fall within $\pm 1.96\hat{\sigma}$ of their predicted subject-specific mean, ignoring uncertainty in the other estimated parameters ($\hat{\mu} + \hat{u_i}$ and $\hat{\sigma}$).
+
+## Within- and between-person variability
+
+Now we can finally compute the so-called **intraclass correlation coefficient (ICC)**, given by: 
+
+$ICC = \frac{\hat{\tau}^2}{\hat{\tau}^2 + \hat{\sigma}^2}$
+
+This is the ratio of of between-person variance over total (between + within) variance, reflecting the amount of total variance due to between-person differences
+
+## Within- and between-person variability
+
+- The ICC derives its name from the fact that, under the two-level model outlined earlier, it describes the extent to which multiple observations from the same individual are correlated with each other. 
+- The ICC therefore indicate the need to use statistical models that account for the dependence in the outcome variable arising from the multilevel structure of the data.
+- Examining if H0 : ICC = 0 can be rejected as a precondition to using multilevel modelling is practically unnecessary in ESM, as the test is almost always significant. 
+
+# Between-person differences
+
+- So far we have introduced the empty model, as it includes no predictors. 
+- Yet we have found that participants differ in terms of their average levels of positive effect.
+- The next question is what participants by including one or more subject-level predictors, like gender, age, depression, and psychosis.
+
+# Between-person differences
+
+$y_{ij} = \beta_0 + \beta_1 male_1 + \beta_2(age_i - 35) + \beta_3 dep_i _ beta_4 psy_i + u_i + \epsilon_{ij}$
+
+- Here, $male_i$ is a dummy variable coded 0 for female and 1 for male, $age_i - 35$ is the mean-centred age of the ith participant, $dep_i$ and $psy_i$ are group memberships for depression and psychosis, respectively. 
+- $\beta_1$ reflects gender differences in average positive affect; $\beta_2$ how the average level of positive affect differs as a function of age in years; $\beta_3$ and $\beta_4$ whether it differs as a function of those pathological group memberships (both coded as 1). 
+- We only have one random intercept ($u_i$) and one deviation $j$ for individual $i$ at that measurement occasion. 
+
+# Within-person associations
+
+- One of the strengths of ESM is examining within-person associations, beyond between-person differences.
+- Example: how do individual's positive affect vary as a function of momentary perceived pleasantness of latest event ($EP$)? 
+
+$y_{ij} = (\beta_0 + u_{0i}) + (\beta_1 + u_{1i}) EV_{ij} + \epsilon_{ij})$
+
+# Within-person associations
+
+$y_{ij} = (\beta_0 + u_{0i}) + (\beta_1 + u_{1i}) EV_{ij} + \epsilon_{ij})$
+
+This model still estimates the observed positive affect value for each subject at a given time ($y_{ij}$), however, it also adds allows a random intercept term ($u_0i$) and a random slope term ($u_1i$), which allow intercept and slope to vary across individuals from the average intercept ($\beta_0$) and average slope ($\beta_1$).   
+
+# Within-person associations
+
+As in the models described earlier, we are typically not interested in the subject-specific intercepts and slopes themselves but rather in their variances: 
+
+$u_{0i} ~ N(0, \tau^2_0)$
+$u_{1i} ~ N(0, \tau^2_1)$
+
+Moreover, the random effects might be correlated with each other, and we use $\rho$ to denote their correlation. A positive correlation would imply that those that have a higher-than-average intercept also have a higher-than-average slope. 
+
+

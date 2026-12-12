@@ -1,0 +1,1208 @@
+---
+title: "PIEL Surveys for Experience Sampling"
+author: "Dr Emanuele Fino, Queen's University Belfast"
+format:
+  pptx:
+    slide-level: 2
+    reference-doc: Template.pptx
+---
+# 1. Introduction
+
+## Why PIEL?
+
+* [PIEL Survey App](https://pielsurvey.org/) collects data from participants in their daily lives. 
+* It supports ecological momentary assessment/experience sampling research (ESM). 
+* Flexible, customisable, easy to use. 
+* It is **free**, multiplatform (Android and iOS), and both EU and UK [GDPR-compliant](https://pielsurvey.org/piel-data/confidentiality/). 
+* It has been used at [more than 50 universities and research institutions](https://pielsurvey.org/profile/survey-experience-sampling-method/) worldwide.
+
+## Flexible surveys, questions, and scheduling
+
+* Runs multiple surveys at the same time. 
+* Includes *signal-contingent* surveys (scheduled). 
+* Includes *event-contingent* surveys (run-once). 
+* Multiple question formats. 
+
+## Flexible surveys, questions, and scheduling (ii)
+
+* Randomise the order in which questions are presented. 
+* Send reminder notifications in the participant’s time zone (even when offline).
+* Run surveys locally, with no external or third-party server or database required.
+
+## User experience
+
+* Simple user interface, no clutter.
+* Large fonts and user-friendly.
+* Intuitive survey and question navigation (back/forth/edit). 
+
+## Quick start and support
+
+* Download the PIEL app from either Google Play or App Store.
+* Download the control file template from https://pielsurvey.org/tutorials/quick-start/install/. 
+* Check out [instructions](https://pielsurvey.org/instructions/) and [FAQ](https://pielsurvey.org/faqs/) on the website. 
+
+## Technical requirements
+
+* The PIEL application requires a control file to work (a text file with a ".survey" extension). 
+* The control file determines the content and scheduling of one or more surveys.
+* It can also include contingent surveys triggered by the participant. 
+* When imported into the PIEL Survey App, it creates a project visible on the app's home screen. 
+
+## Technical requirements (ii)
+
+* The same survey control file can be used on both Android and iOS.
+* The participant interaction with the survey is very similar across both types of devices.
+* The user instructions are also almost identical. 
+
+# 2. Project Planning
+
+## Setting up and deploying a PIEL study
+
+### Seven steps for setting up and deploying an ESM study on PIEL: 
+
+1. Define the ESM research method. 
+2. Develop the survey control file.
+3. Test the survey internally. 
+4. Prepare participant instructions. 
+5. Obtain institutional approval. 
+6. Conduct a pilot study. 
+7. Deploy the study.
+
+## 1. Define the ESM research method
+
+The PIEL app presents two options for running surveys:
+
+1. Scheduled surveys.
+2. Run-once surveys.
+
+## Scheduled surveys vs. run-once surveys
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* A **run-once survey** (default in PIEL) is initiated by the participant. It can be started multiple times but each time will only run once.
+* A **scheduled survey** presents the survey to the participant at various times over the course of a day or week, the participant does NOT initiate the timing of the survey.
+
+:::
+
+::: {.column width="40%"}
+
+![scheduled surveys vs. run-once surveys](images/scheduled_vs_runonce.png){width=125%}
+
+:::
+
+::::
+
+## 2. Control file - identifying participants 
+
+* Best to include a subject id in each file. 
+* This requires the researcher to make a small change and add a subject ID line to each individual participant's control file.
+* Easily automatised (e.g., by using an R loop).
+
+## 2. Control file - identifying participants (ii)
+
+* If a participant's subject ID is not included in the control file, they will be asked for their ID when starting the survey.
+* If  so, the researcher will need to inform participants of what ID to use prior to starting the survey.
+* Then, for a scheduled survey (but not a run-once survey), the ID would only need to be entered when the series of surveys is first started. It is saved for subsequent survey runs.
+
+## 2. Control file - data collection
+
+* In most cases, researchers collect data using email.
+* They will email results each time a survey is completed for a run-once study, or else at the end of the study for a scheduled survey.
+* Other less common file sharing options are available, though they are less common.
+
+## 2. Control file - Data collection (ii)
+
+* Results are added progressively, so the most recent data file contains all previously collected data.
+* For a run-once survey, manually entering a participant ID creates a separate file for each participant.
+* It is therefore best to use files containing pre-assigned participant IDs.
+
+## 2. Control file - preparing questions
+
+* Most critical part of your survey research preparation.
+* There is only one question allowed per screen and swiping between questions is enabled.
+* The participant must interact with each question before they can navigate to the next question. Questions cannot be skipped. If you wish to allow a "no response" option to list or checkbox questions, you must add this as a response option for that particular question.
+
+## 3. Test the survey internally
+
+* Essential step!
+* Set up the control file in test mode.
+
+## 4. Prepare participant instructions
+
+Provide instructions to participants (e.g., .pdf or short video):
+
+* Download the PIEL Survey app.
+* Import and select survey.
+* Prepare device.
+* When to start survey. 
+* Email results. 
+
+PIEL provides a [Participant Information Sheet template](https://pielsurvey.org/instructions/overview/participant-information/). 
+
+## 5. Obtain institutional approval 
+
+* PIEL Survey app have been used at well known universities and have been published in loads of [peer reviewed journals](https://pielsurvey.org/profile/survey-experience-sampling-method/).
+
+* To assist with ethics, please see [PIEL's confidentiality information](https://pielsurvey.org/profile/confidentiality/).
+
+## 6. Conduct a pilot study
+
+It is highly recommended that you **test your survey questions, survey behaviour and participant instructions in a pilot study**.
+
+This may alert you to problems that you had not thought of when developing the survey.
+
+Don't skip!
+
+## 7. Deploy the study
+
+* If you are adding an ID, you will need to individually edit the control file for each participant.
+* Email the control file and instructions to participants.
+* Maintain regular contact with participants to make sure everything is progressing smoothly.
+
+# 3. The Control File
+
+## Creating the control file
+* The file can be edited in Notepad (Windows) or TextEdit (Mac), or other editors.
+* It must be saved with a ".survey" extension and UTF-8 encoding.
+* Some software may try and add a different extension or encoding; make sure it is saved correctly and change the extension manually, if needed.
+
+## Structure of the control file
+
+Three main sections, in the following order: 
+
+1. **Project Settings** must appear at the top of the control file.
+2. **Survey Settings** will follow. A control file can contain multiple surveys, each beginning with `%SURVEY` on a separate line.
+3. Each survey can contain multiple **questions**.
+
+## Control file layout (ii)
+
+* Case-sensitive. 
+* Each command is placed on a new line.
+* Many commands are optional and have defaults. 
+* Can comment lines using `#`. That skips those lines from being run. Note: it must be placed at the beginning of a line, otherwise it won't run. 
+
+## Control file layout (iii)
+
+* A vertical bar `|` is used to separate arguments and should not be use at the beginning or end of a line. 
+* No spaces needed before or after a vertical bar. 
+* Do not use the symbol `%` followed immediately by a letter in the text of questions.
+
+## Your turn
+
+1. Create a folder named `PIEL Survey Training Course` on your computer.
+2. Open your preferred text editor and create a blank control file.
+3. Save the file in this folder using the `.survey` extension.
+4. Do not add any content yet.
+
+# 4. Project information
+
+## The control file: project information
+
+The control file's first section must include **project information**. 
+
+```markdown
+# Project information
+project-name|PIEL Sample Project
+author|Dr Emanuele Fino
+author-email|e.fino@qub.ac.uk
+subject-id|0001
+placeholder-message|No questions for now.
+compliance-display|1
+can-test|1
+```
+
+## Project information - identification
+
+* Identify the researcher and project within a PIEL control file.
+* Specify the email address used to receive completed data files.
+* Assign participants unique or randomly generated identifiers.
+* Explain how project and participant identifiers appear in the app and data files.
+* Choose identifiers that produce valid filenames.
+
+## project-name
+
+This field is optional but is highly desirable. It is displayed on the PIEL Survey App's home screen.
+
+```markdown
+project-name|PIEL Sample Project
+```
+
+## author
+
+This field is optional but is highly desirable. It is displayed below the survey name on the home screen.
+
+```markdown
+author|Dr Emanuele Fino
+```
+
+## author-email
+
+* This field is the address to which a project's surveys will be emailed at its completion.
+* If you do not specify an email address, participants will need to add it manually before sending the data file.
+* Make sure it is correct to avoid errors in sending the data file and test the survey, including sending data, before deploying the actual study.
+
+```markdown
+author-email|e.fino@qub.ac.uk
+```
+
+## subject-id
+
+* Unique identifier to each participant’s surveys.
+* If you don't include it, the survey will ask for an ID when it first runs.
+* So, it is highly recommended.
+* One can use R or other software for generating automated multiple files with progressively numbered IDs.   
+
+```markdown
+subject-id|0001
+```
+
+## subject-id (ii)
+
+* Max 200 characters long, allows numbers, letters, and other special characters.
+* Displayed in full within the data file.
+* Also used used to form the data file name, which is truncated to 20 characters and some characters are not allowed.
+* Take-home message: be nice with yourself (and your mates), choose a simple `subject-id`.
+
+## Using a random ID
+
+Rather than manually inserting a Subject ID in each control file, you can choose to insert a random number as the Subject ID. This will ensure that all surveys sent from a particular device will have the same random number in the data file.
+
+```markdown
+subject-id|%RANDOM
+```
+
+**However, this cannot be used to identify participants** best to avoid or only use if you have a very good reason. 
+
+## Project information - behaviour
+
+* Enable or disable survey testing.
+* Create a message to display between scheduled surveys.
+* Configure how survey completion progress is shown to participants.
+* Select settings that support testing while minimising participant burden.
+
+## can-test
+
+It enables testing after the control file is installed. If no value is set, testing is enabled by default.
+
+```markdown
+# Enable
+can-test|1
+
+# Disable
+can-test|0
+```
+
+## can-test (ii)
+
+Tapping the test button sends a notification in 10 seconds. If the project has more than one scheduled survey, notifications will be sent for each survey in alphabetical order, with 1 minute delays. 
+
+Disable for the actual research project.
+
+## placeholder-message
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Optional but strongly recommended. Specifies the message displayed when a scheduled survey begins or when participants open the app between survey runs.
+
+```markdown
+placeholder-message|Nothing for now, thank you for checking!
+```
+
+:::
+
+::: {.column width="40%"}
+
+![placeholder screen](images/placeholder_1.png){width=100%}
+
+:::
+
+::::
+
+## compliance-display
+
+Optional. Displays participants’ survey completion progress while they wait for the next scheduled survey.
+
+```markdown
+compliance-display|1
+```
+
+Surveys positioned at the beginning or end of the project are excluded from this calculation.
+
+## compliance-display (ii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+`compliance-display|1` shows the number and percentage of completed surveys out of all scheduled surveys, including past and future surveys.
+
+:::
+
+::: {.column width="40%"}
+
+![compliance display for all scheduled sureys](images/compliance_1.png){width=100%}
+
+:::
+
+::::
+
+## compliance-display (iii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+`compliance-display|2` shows the number and percentage of completed surveys out of past scheduled surveys only.
+
+:::
+
+::: {.column width="40%"}
+
+![compliance display for past sureys](images/compliance_2.png){width=100%}
+
+:::
+
+::::
+
+## Project information - summary of features
+
+| Command | Optional? | Purpose |
+|---|---|---|
+| `project-name` | Yes | Names the project in the app. |
+| `author` | Yes | Displays the researcher’s name. |
+| `author-email` | Yes | Sets the data recipient’s email. |
+| `subject-id` | Yes | Assigns a participant identifier. |
+| `can-test` | Yes | Enables or disables survey testing. |
+| `placeholder-message` | Yes | Sets the between-survey message. |
+| `compliance-display` | Yes | Displays survey completion progress. |
+
+## Your turn
+
+Add project information to your control file, in particular: 
+
+1. Name of the project. 
+2. Add your name as the author, your email, and participant ID (`001`). 
+3. Enable testing mode.
+4. Change the default placeholder message to "Thank you for your time".
+5. Set `compliance-display` to show survey progress. 
+
+# 5. Survey Information
+
+## The control file: survey information
+
+A control file can contain multiple surveys. These surveys should be listed below the project information. Each survey must start with the following line.
+
+```markdown
+%SURVEY
+```
+
+Each survey should provide information relating to identification and behaviour of the survey. If using multiple surveys, the settings for each survey schedule are independent of the other surveys.
+
+## The control file: survey information (ii)
+
+```markdown
+%SURVEY
+# Survey information
+name|PIEL Sample Survey
+can-run-once|0
+start-day|1
+run|1,2,3,4,5,6,7|1000,1300,1600,1900,2200
+run-for|14
+reminders|300,600
+exit-message|5|Thank you!
+alert-sound|5
+```
+
+## Survey information - identification
+
+* Name each survey within a PIEL control file.
+* Assign unique names when using multiple surveys.
+* Explain how survey names are recorded in data filenames and output files.
+* Choose brief, informative names using filename-safe characters.
+
+## name 
+
+Optional but strongly recommended. When using multiple surveys, assign each survey a unique name. As this name will form part of the data filename, use a short string containing only letters and numbers to avoid filename errors.
+
+```markdown
+# Survey information
+name|PIEL Sample Survey
+```
+
+## Scheduling information
+
+* The next few settings are relevant to how to schedule multiple runs of the survey.
+* If using multiple surveys, the schedule of each survey is independent.
+* Surveys can run on different days and even start surveys on different days.
+* If using multiple scheduled surveys, care should be taken to ensure the schedules of different surveys do not conflict or are too close with each other.
+
+## can-run-once
+
+The following code creates a **scheduled survey.**
+
+```markdown
+can-run-once|0
+```
+
+Please note that if `can-run-once` is disabled, or is not set, the survey will be run as a scheduled survey and a schedule must be included in the file.
+
+However, if a schedule is specified, a scheduled survey will not run unless this option is explicitly disabled.
+
+## can-run-once (ii)
+
+The following code creates a contingent survey.
+
+```markdown
+can-run-once|1
+```
+
+Please note that if `can-run-once` is enabled, the survey can be manually started as many times as wanted.
+
+## start-day
+
+* Optional, it defines **the day of the week** when the survey schedule will commence. It must be a number from 1-7 (1 = Monday). 
+
+```markdown
+start-day|1
+```
+
+If the schedule needs to run on a specific day of the year, use `start-date` rather than `start-day`. You cannot set both.
+
+## start-day (ii)
+
+* After the participant taps "Start", a placeholder screen appears until the first scheduled survey becomes available.
+* If neither `start-day` nor `start-date` is specified, the schedule begins when the participant taps "Start"; any surveys scheduled for an earlier time that day will not run.
+* If neither `start-day` nor `start-date` is specified, set `run-for` long enough to cover all required survey days regardless of when the participant starts.
+
+## start-date
+
+* Optional, it defines the **calendar date** when the survey schedule will commence, in "dd/mm/yyyy" format. It must be in the future. The placeholder screen will then be shown until the first scheduled survey is due. 
+
+```markdown
+start-date|31/10/2026
+```
+
+## start-date (ii)
+
+* Take care to ensure that participants know to start the survey before the start date. If they try to start the survey late, they will get an error and be prompted to contact the researcher for instructions.
+* Ensure that the survey has a `run-for` specification long enough to reach the days required. 
+* Before using `start-date`, check to see if `start-day` is more suitable for your needs as it is easier to test and use. You cannot set both.
+
+## max-delay
+
+`max-delay` defines how long the survey remains available after its scheduled notification. It is in seconds (e.g. 300 for 5 minutes).
+
+```markdown
+max-delay|300
+```
+
+## max-delay (ii)
+
+* If a participant opens a survey after the `max-delay`, it will expire and will not run.
+* The data file will contain a timestamped record without responses, and PIEL will display the placeholder until the next survey is due.
+* Use this setting cautiously, as it encourages timely responses but may make survey expire.
+* In case, inform participants that surveys must be opened before the `max-delay`.
+
+## run
+
+* It specifies the days and times at which survey notifications are sent.
+* Each survey can include multiple times per day and multiple `run` lines, allowing different schedules for each day of the week.
+* Surveys can run at fixed times, at random times within a specified interval, or using a combination of both.
+
+## run (ii)
+
+* The week starts on Monday, specified as 1. Sunday is specified as 7.
+* An asterisk (*) is used to denote that the survey should be identically scheduled on all seven weekdays.
+* 24-hour clock (no punctuation e.g. 1230, not 12:30).
+* For example, to run a survey every day at 3:11pm: 
+
+```markdown
+run|*|1511
+```
+
+## run (iii)
+
+If the same schedule is used on multiple days, separate the days with a comma.
+
+For example, to run surveys on Monday and Tuesday at 7pm, 7:30pm and 8pm: 
+
+```markdown
+run|1,2|1900,1930,2000
+```
+
+## run (iv)
+
+* You can have multiple `run` lines if you want the survey to run a different times on different days.
+
+## run (v)
+
+* The following lines in the control file will create a schedule to run for 7 days, running at 9:00am on Monday and 10:00am on Tuesday, as well as every day at 5:00pm.
+
+```markdown
+can-run-once|0
+run-for|7
+run|1|0900
+run|2|1000
+run|*|1700
+```
+
+## run (vi)
+
+* If a participant starts after all scheduled times for that day, the first notification will occur on the next scheduled day.
+* For example, if Monday’s only survey is scheduled for 9:00am and the participant starts later, the first notification will occur on Tuesday. The Monday survey will not run until the following week.
+
+## run (vii)
+
+* To capture a specific Monday, participants must start before its first scheduled time, or the control file must specify a future `start-date`.
+* Ensure that `run-for` is long enough to include the next required survey day.
+
+## Random schedules
+
+* Schedules can also be set for random times.
+* Best to break up the time period into shorter time intervals, and schedule an alert for each interval.
+* This saves alerts falling on top of each other or running into each other.
+
+## Random schedules (ii)
+
+The example below schedules three fixed runs on Mon:
+
+```markdown
+run|1|1915,1920,1925
+```
+
+While the following makes the three runs random, between 5pm and 7pm: 
+
+```markdown
+run|1|1700-1900
+```
+
+## Random schedules (iii)
+
+Fixed and random runs can be scheduled within the same survey. The following example schedules fixed runs at 9 am, 12 pm, 3 pm, and 10 pm, plus one randomly timed run between 6 pm and 10 pm.
+
+```markdown
+run|1|0900,1200,1500,1800-2000,2200
+```
+
+Researchers should pay close attention to the timing of schedules, particularly when using random times and multiple surveys. If schedules are too close together, it may annoy participants and affect compliance.
+
+## run-for
+
+* `run-for` specifies how many days the survey schedule remains active.
+* If a participant starts before the first scheduled time that day, the schedule begins immediately. If a scheduled time has already passed, it begins on the next scheduled day, preventing missed surveys.
+
+## run-for (ii)
+
+* Setting `run-for` to at least seven days usually ensures that every scheduled day occurs at least once, regardless of when the participant starts.
+
+```markdown
+run-for|7
+```
+
+## reminders
+
+* This optional feature sends a local reminder using the chosen notification sound.
+* The notification text identifies it as a reminder.
+* Once the survey is completed, any remaining reminders for that survey are cancelled.
+* Although there is no fixed limit, 1-3 reminders are usually sufficient.
+
+## reminders (ii)
+
+Reminders are set using seconds. For example, the following line in the control file will set reminders for 5 and 10 minutes.
+
+```markdown
+reminders|300,600
+```
+
+`max-delay` defines how long the survey remains available after its scheduled notification, and `reminders` cannot be set later than the `max-delay`.
+
+## Survey information - behaviour
+
+* Position run-once surveys at the beginning, end, or during a scheduled series.
+* Configure participant-initiated contingent surveys.
+* Randomise specified ranges of questions.
+* Set completion messages and notification sounds.
+* Limit the time available to complete a survey.
+
+## position
+
+* `position` determines whether the survey runs before or after the scheduled surveys. It is optional
+* `position|1` runs the survey immediately when the project starts, before the placeholder screen appears. This is useful for collecting baseline data or presenting instructions.
+* `position|2` runs the survey immediately after the final scheduled survey. This is useful for collecting feedback or administering a completion survey.
+
+## position (ii)
+
+Please note the following: 
+
+* This feature assumes that there is at least one scheduled survey in the project.
+* The survey which runs first or last should be a separate run-once survey. 
+
+## position (iii)
+
+* A *run-once survey* can also be initiated by the participant during a survey schedule. 
+* They will be shown on the placeholder screen to allow participants to initiate the survey when certain events occur, as instructed by the researcher.
+* For instance, there could be a survey to answer when the participant had a meal, enabled using the following lines:
+
+```markdown
+can-run-once|1
+position|4
+```
+
+## random-ranges
+
+* Optional, it randomises the order of questions, e.g., the following randomises the order of questions 3 to 8 and 10 to 15: 
+
+```markdown
+random-ranges|3-8,10-15
+```
+
+## exit-message
+
+Optional, it specifies the text displayed on the screen following the last question, with length specified in seconds. For instance, to show the message "Thank you for trying the PIEL Survey." for five seconds use the following line: 
+
+```markdown
+exit-message|5|Thank you for trying the PIEL Survey.
+```
+
+Multiple exit messages can be scheduled to show throughout the duration of a project, one per survey run.
+
+## alert-sound
+
+Optional. The default sound is the notification sound on the user's device, otherwise, there is a small library of sounds that can be used with the PIEL Survey App (see: https://pielsurvey.org/instructions/survey-information/)
+
+```markdown
+alert-sound|5
+```
+
+## max-duration
+
+* Optional: Specifies how many seconds participants have to complete a survey after opening it. For example, `300` allows 5 minutes.
+
+```markdown
+max-duration|600
+```
+
+## max-duration (ii)
+
+* When the time set by `max-duration` expires, the survey closes and an expiry alert is shown. The data file retains completed responses, while unanswered items remain empty.
+* If further surveys are scheduled, PIEL displays the placeholder until the next survey is due.
+* Use with care: while it encourages timely completion, it may also result in expired surveys.
+* When on, it is important to instruct participants to complete the survey within the `max-duration` time.
+
+## Survey information - summary of features
+
+| Command | Optional? | Purpose |
+|---|---|---|
+| `%SURVEY` | No | Starts a new survey. |
+| `name` | Yes | Names the survey and data file. |
+| `can-run-once` | Yes | Selects scheduled or on-demand delivery. |
+| `start-day` | Yes | Sets the starting weekday. |
+| `start-date` | Yes | Sets a specific starting date. |
+| `run` | Conditional | Sets scheduled days and times. |
+| `run-for` | Conditional | Sets the schedule duration. |
+
+## Survey information - summary of features (ii)
+
+| Command | Optional? | Purpose |
+|---|---|---|
+| `max-delay` | Yes | Limits time allowed to open. |
+| `reminders` | Yes | Schedules reminder notifications. |
+| `position` | Yes | Places a run-once survey. |
+| `random-ranges` | Yes | Randomises specified question ranges. |
+| `exit-message` | Yes | Displays a completion message. |
+| `alert-sound` | Yes | Selects the notification sound. |
+| `max-duration` | Yes | Limits survey completion time. |
+
+## Your turn
+
+Add a new survey to the project, within your control file, and specify: 
+
+1. Start with `%SURVEY`. 
+2. Name the survey. 
+3. Set a scheduling survey (not run once). 
+4. Schedule the survey for 14 days and allow participants to start when most suitable. 
+5. Run every day of the week, every two hours, from 10am, but randomise the last survey of the day between 7pm and 11pm. 
+
+## Your turn (ii)
+
+6. Limit time to open for 15 minutes. 
+7. Schedule three reminder notifications. 
+8. Set exit message to: "Thank you for completing the survey!".
+9. Don't limit survey completion time. 
+
+# 6. Survey Questions
+
+## The control file: survey questions
+
+* The PIEL Survey allows 4 question types; List, Checkbox, Slider and Text.
+* All question types require an action by the participant to allow them to advance to the next question. This ensures that no question is skipped by the participant.
+* This interaction activates the "Next" button on the bottom right of the screen and activates the "Swipe" capability.
+
+## The control file: survey questions (ii)
+
+* Consideration should be given to the length of the question text.
+* If too long, a participant might not read it all, and on smaller screens, they may have to scroll the see all the response options.
+* At the bottom of each question of the survey, an indication of progress in the survey is given (for example: "33% Done").
+
+## Minimum requirements
+
+* Questions must have a question number as the first character in the question line in the Control File.
+* This must be followed by the vertical separator `|` to separate it from the question text.
+* Question numbers must start at 1 and should be listed in ascending order. No missing or duplicated numbers are allowed within a sequence. 
+* The question text should be followed by `%TYPE`: 1 is list, 2 is checkbox, 3 is slider and 4 is text.
+
+## Customisation
+
+In addition to these basic requirements of question number, question text and question type, questions can be further customised as follows (optional): 
+
+* Text and slider question types have options to customise their look and behaviour.
+* All question types allow branching logic.
+* All question types allow the researcher to set a custom hint.
+
+## Lists
+
+* List questions are like MCQs.
+* Response option are separated by `|`
+* Response options are displayed as buttons.
+* Only one response is allowed.
+
+## Lists (ii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+To create a list question, use `%TYPE list`
+
+The following code created the question shown in the images below.
+
+```markdown
+2|Where did you hear about the PIEL Survey? %TYPE list |colleague|publication|internet|other
+```
+
+:::
+
+::: {.column width="40%"}
+
+![example of question in PIEL Survey App, including four response options](images/list.png){width=125%}
+
+:::
+
+::::
+
+## Lists (iii)
+
+* One option must be selected to move to the next question.
+* A chosen response option is indicated by a green check mark.
+* The "Next" button and right swipe capability will also then be enabled.
+* Surveys should be tested to make sure that the answers can be seen easily by participants - longer text or providing many response options may require the participant to scroll to see all the choices.
+
+## Slider
+
+* A slider question allows a participant to choose a response by moving a thumb slider horizontally.
+* It gathers a numeric rating from 0 to 1.
+* There is also an option to have discrete values.
+* To create a slider question, use `%TYPE slider`
+* The slider must be tapped or moved to move to the next question.
+
+
+## Slider (ii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Two anchors, continuous. 
+
+```markdown
+1|How do you rate your experience? %TYPE slider |poor|great
+```
+
+:::
+
+::: {.column width="40%"}
+
+![Example of continuous slider in PIEL Survey App](images/slider_1.png){width=125%}
+
+:::
+
+::::
+
+## Slider (iii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Three anchors, continuous. 
+
+```markdown
+1|How do you rate your experience? %TYPE slider |poor|average|great
+```
+
+:::
+
+::: {.column width="40%"}
+
+![Example of continuous slider with three anchor points](images/slider_2.png){width=125%}
+
+:::
+
+::::
+
+## Slider (iv)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Five discrete points. 
+
+```markdown
+1|How do you rate your experience? Please rate from 1 (poor) to 5 (excellent). %TYPE slider |1|2|3|4|5
+```
+
+:::
+
+::: {.column width="40%"}
+
+![Example of slider with discrete points](images/slider_3.png){width=125%}
+
+:::
+
+::::
+
+## Slider - additional text 
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+Text can be added by placing the `%HINT` after the question text followed by the custom text.
+ 
+```markdown
+1|How do you rate your experience? %HINT Please rate from 1 (poor) to 5 (excellent). %TYPE slider |1|2|3|4|5
+```
+
+:::
+
+::: {.column width="40%"}
+
+![Example of slider with additional text as hint](images/slider_4.png){width=125%}
+
+:::
+
+::::
+
+## Slider - starting position 
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+The starting position is by default in the middle. This can be changed to left or right by `%OPTIONS` followed by `start:left` or `start:right`.
+
+```markdown
+1|How do you rate your experience? %TYPE slider %OPTIONS start:left |poor|great
+```
+
+:::
+
+::: {.column width="40%"}
+
+![Example of slider with left-hand sided starting position](images/slider_5.png){width=125%}
+
+:::
+
+::::
+
+## Your turn
+
+1. Add the GAD-7 items to your survey, using a slider with discrete values ranging from 0 to 3:
+https://novopsych.com/wp-content/uploads/2023/03/Generalised-Anxiety-Disorder-Assessment-GAD-7.pdf
+2. Include a text question for guiding participants about response options' descriptors.
+
+# 7. Project Setup
+
+## Project setup
+
+Once the Control File has been saved as a `.survey` file it can be installed into the PIEL Survey App. There are 3 ways of doing this: email, messaging and file sharing.
+
+In general, most researchers will choose to use the email option. It is simple and intuitive to participants.
+
+## Email the control file
+
+* On the mobile device, participants must press-and-hold (also called long-press) the attachment of the email until a menu shows or the icon becomes highlighted (depending on iOS).
+* Then tap the PIEL Survey icon in the list.
+* If the icon is not visible in the list, tap "More" and scroll to it. 
+
+## Email the control file (ii)
+
+* The PIEL Survey project will be opened with the file imported.
+* If only tapped the attachment with a short tap, iOS will open the file as a text file.
+* Participants can then tap the "Share" button (it has a vertical arrow) which will bring up a similar menu.
+
+## Errors
+
+* If you made an error when creating the control file, you will get an error message during the import.
+* Error messages are normally clear and they can be fixed quickly.
+* Otherwise, contact through PIEL support is availble (check website for contact form).
+
+## Home screen
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* After importing the project control file on a mobile device, it will be displayed on the PIEL Survey home screen.
+* Multiple projects can be loaded into the app.
+* A project is made active by tapping it. It will then show as selected (see screenshot). 
+
+:::
+
+::: {.column width="40%"}
+
+![PIEL Survey App home screen](images/home_1.png){width=125%}
+:::
+
+::::
+
+## Home screen (ii)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* If `can-run-once` is enabled, the start button will show "Start Run-once Survey". If not, "Start Scheduled Survey".
+* If `can-test` is enabled, the "Test" button will be highlighted.
+* If there are already some data, a blue action arrow will be displayed. 
+
+:::
+
+::: {.column width="40%"}
+
+![Reading the home screen](images/home_1b.png){width=125%}
+:::
+
+::::
+
+## Delete a survey
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+A survey can be deleted by swiping the file name to the left, the word "Delete" will appear (see screenshot below). After tapping this, a warning will appear that all data will be deleted, giving the user the option to cancel .
+
+:::
+
+::: {.column width="40%"}
+
+![Deleting surveys from the home screen](images/home_2.png){width=125%}
+:::
+
+::::
+
+## Email or delete data
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+The user can also email or delete the data by tapping the blue "action arrow". This will provide the choice (see screenshot below).
+
+:::
+
+::: {.column width="40%"}
+
+![Email or delete surveys through the "action arrow"](images/home_3.png){width=125%}
+:::
+
+::::
+
+# 8. Running Surveys
+
+## Starting a survey
+
+Two steps:
+
+1. Select the imported survey Control File by tapping it on the home screen.
+2. Tap "Start Survey” on the bottom of the home screen. A placeholder screen will be shown.
+
+## Starting a survey (ii)
+
+* A scheduled survey may start on the next day, for example, if the participant started the survey in the evening and surveys are scheduled throughout the day.
+* If `subject-id` was not specified, an alert message will appear asking participant to enter an ID.
+
+## Run sequence
+
+* The app sleeps until a survey is due, showing only a placeholder screen if opened.
+* When a survey is ready, it triggers a sound, a notification, and an app icon badge.
+* Participants respond by tapping either the notification or the app icon.
+* This only applies to scheduled surveys  (run-once are prompted by participants). 
+
+## Timing 
+
+* Participants have a limited time (`max-delay`) to respond to an alert.
+* Expired alerts can still be accessed via the notification center or by opening the app directly.
+* If the time limit expires before starting, the survey will not run and an explanatory message is shown.
+* If the app is put in the background and the time limit expires, the survey closes automatically, saves partial data, and notifies the user.
+
+## Question sequence
+
+* Participants must select a response to advance, but can go back at any time.
+* They can swipe or tap the bottom "Back" and "Next" buttons.
+* Progress through the survey is indicated as a percentage at the bottom of the screen
+
+## End of survey
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* An exit message appears upon completion, which users can close manually or it will auto-close after a set time.
+* If more scheduled surveys remain, the app returns to the standby placeholder screen.
+* If it is a run-once survey or the final scheduled survey, a prompt appears offering to send the data (see image).
+:::
+
+::: {.column width="40%"}
+
+![End-of-survey message](images/run_survey_1.png){width=125%}
+:::
+
+::::
+
+## Stopping a Scheduled Survey
+
+* Participants can manually stop a survey if necessary.
+* They should be advised to only do this if explicitly instructed by the researcher.
+* Stopping is irreversible; progress cannot be resumed and requires starting a completely new schedule.
+* Guidance on stopping surveys is available on [PIEL's website.](https://pielsurvey.org/instructions/run-survey/)
+
+# 9. Exporting Data
+
+## Export data
+
+* Data can be exported via multiple methods, including file sharing and device sharing tools.
+* Email is set as the default export option in the PIEL app.
+* Email remains the recommended and most reliable method for data transfer.
+
+## Export data by email
+
+* An alert prompts participants to email results "now or later" after the final scheduled survey.
+* This prompt appears upon opening the app even if the final survey run was missed.
+* Run-once surveys display this alert after every completion.
+
+## Export data by email (ii)
+
+* To send later, participants should tap the arrow next to the survey name on the PIEL home screen.
+* This menu offers options to email, share, or delete the survey data.
+* The generated email automatically attaches a separate data file for each survey in the project.
+
+## Export data by email (ii)
+
+* A configured email account on the device is required for this to work.
+* Apple devices default to the native Apple Mail app for exporting data.
+* Results are sent to the address specified in the control file's `author-email` field.
+* If this was is left blank, the participant can manually enter an email address.
+
+## Other ways to export data (iii)
+
+* If no active email account is found, tapping "Email" opens the share sheet to select alternative apps or methods.
+* Results automatically route to the `author-email` as specified in the Control File, or participants can enter it manually if left blank.
+
+## Delete data
+
+* Data can be deleted from a device by tapping "Delete All Responses," which triggers a confirmation prompt.
+* Participants should wait for researcher confirmation before deleting their data.
+
+# 10. Data Handling
+
+## The data file
+
+* Scheduled surveys use a single participant ID, resulting in one data file per project.
+* Run-once surveys can use multiple IDs, generating a separate data file for each ID used.
+* Unopened or missed survey runs are not recorded in the output data.
+
+## The data file (ii)
+
+The first three lines of the data file are as follows:
+
+1. Survey Name and Install Id
+2. Author.
+3. Subject ID.
+
+The fourth line is always blank. Each subsequent line represents a separate survey, with responses to individual questions recorded in columns.
+
+## Example
+
+![Example of data file](images/data_file_1.png){fig-align="center" width=115%}
+
+##  Install Id (iii)
+
+* Install Id is a unique identifier generated locally upon app installation.
+* Private, never used for device tracking, never uploaded to a server.
+* Can be used to identify and ignore duplicate files when using the PIEL **Data app.**
+* PIEL [PIEL Data app](https://pielsurvey.org/piel-data/) helps merging multiple files, though other software can also be used (e.g., R, Python, etc).  
+
+## Saving data
+
+* Forcing the app closed before completion deletes any unsaved responses.
+* Missing a survey notification entirely results in no data being recorded for that period.
+* Opening a survey after `max-delay` expires generates an empty record with only timestamps.
+* Failing to finish within the `max-duration` saves the record and leaves unanswered questions blank.
+
+# 11. Device Setup
+
+## Device setup
+
+* PIEL Survey App works well on iOS.
+* However, some Android devices default to settings that will prevent the PIEL Survey app from working properly. This could potentially upset many users!
+* Due to the vast variety of Android devices and custom software, notifications may occasionally be delayed or fail to appear.
+* If standard instructions fail, participants search online for the specific device model and "notifications" to find a fix.
+
+## Device setup: make notifications prominent 
+
+* Turn on sound and vibration.
+* Make sure the volume is loud enough to be easily heard.
+* Don't restrict the notifications in Settings.
+
+## No battery optimisation (Android only)
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+* Long-press the app icon and tap the "i" to open the App Info page.
+* Locate and select the "App Battery Usage" option.
+* Tap the "Allow Background Usage" text (do not tap the toggle switch).
+* Change the battery optimisation setting from "Optimised" to "Unrestricted".
+
+:::
+
+::: {.column width="40%"}
+
+![Excluding an app from battery optimisation in Android](images/survey_setup_1.png){fig-align="center" width=115%}
+:::
+
+::::
+
+## Leave app in "Recent Apps" (Android only)
+
+* Leave the app in "Recent Apps" list, do not swipe it away or force close it.
+* Use the "Lock" feature in Recent Apps to keep it running, if the specific device supports this.
+* If the app was accidentally closed or swiped away, simply open it again immediately.
+* Restarting the PIEL Survey app automatically refreshes and renews scheduled notifications.
+
+## Don'ts!
+
+* Don't leave the device in "Do not disturb" or "Quiet" mode unless have exempted the PIEL Survey app from being blocked.
+* Don't uninstall the app. 
+* Don't delete app data from Settings. 
+
+# Thank you.
+
